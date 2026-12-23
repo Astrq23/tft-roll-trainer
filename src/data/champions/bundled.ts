@@ -2,7 +2,7 @@ import type { ChampionPack } from "../../domain/game/types";
 import { parsePack } from "./packSchema";
 
 /** Pack used by default for new scenarios when it is available. */
-export const PREFERRED_PACK_ID = "my-test";
+export const PREFERRED_PACK_ID = "set19";
 
 /**
  * Load packs built with `npm run pack` (listed in public/packs/index.json).

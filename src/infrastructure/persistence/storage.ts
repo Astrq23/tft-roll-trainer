@@ -29,6 +29,32 @@ function write(key: string, value: unknown): boolean {
   }
 }
 
+/**
+ * Bundled packs that were renamed (old id → new id). Saved sessions, replays and setups are moved
+ * to the new id when read, so they keep working. The engine does not use the pack id for
+ * randomness, so a moved replay still rebuilds exactly.
+ */
+const PACK_RENAMES: Record<string, string> = { "my-test": "set19" };
+
+function migrateScenario<T extends ScenarioConfig | null | undefined>(s: T): T {
+  const to = s && PACK_RENAMES[s.packId];
+  return to ? { ...s, packId: to } : s;
+}
+
+/** Ruleset versions look like `<base>+<packId>@<packVersion>`. */
+function migrateVersion(v: string): string {
+  return typeof v === "string" ? v.replace(/\+([a-z0-9-_]+)@/i, (m, id: string) => (PACK_RENAMES[id] ? `+${PACK_RENAMES[id]}@` : m)) : v;
+}
+
+function migrateEntry(h: HistoryEntry): HistoryEntry {
+  if (!h || !PACK_RENAMES[h.packId]) return h;
+  return {
+    ...h,
+    packId: PACK_RENAMES[h.packId],
+    ...(h.replay ? { replay: { ...h.replay, scenario: migrateScenario(h.replay.scenario), rulesetVersion: migrateVersion(h.replay.rulesetVersion) } } : {}),
+  };
+}
+
 /** Sessions kept on this device; older ones are dropped. */
 export const HISTORY_MAX = 20;
 
@@ -51,17 +77,21 @@ export interface ActiveSessionRecord {
 }
 
 export const storage = {
-  loadActive: () => read<ActiveSessionRecord | null>(K.active, null),
+  loadActive: () => {
+    const r = read<ActiveSessionRecord | null>(K.active, null);
+    return r && PACK_RENAMES[r.scenario?.packId] ? { ...r, scenario: migrateScenario(r.scenario), rulesetVersion: migrateVersion(r.rulesetVersion) } : r;
+  },
   saveActive: (r: ActiveSessionRecord) => write(K.active, r),
   clearActive: () => localStorage.removeItem(K.active),
 
   loadHistory: () => {
     const h = read<HistoryEntry[]>(K.history, []);
-    return Array.isArray(h) ? h.slice(0, HISTORY_MAX) : [];
+    return Array.isArray(h) ? h.slice(0, HISTORY_MAX).map(migrateEntry) : [];
   },
   pushHistory: (e: HistoryEntry) => saveHistory([e, ...storage.loadHistory()]),
 
-  loadPresets: () => read<Record<string, ScenarioConfig>>(K.presets, {}),
+  loadPresets: () =>
+    Object.fromEntries(Object.entries(read<Record<string, ScenarioConfig>>(K.presets, {})).map(([k, s]) => [k, migrateScenario(s)])),
   savePreset: (name: string, s: ScenarioConfig) => write(K.presets, { ...read(K.presets, {}), [name]: s }),
   deletePreset: (name: string) => {
     const p = read<Record<string, ScenarioConfig>>(K.presets, {});
@@ -69,7 +99,7 @@ export const storage = {
     write(K.presets, p);
   },
 
-  loadLastScenario: () => read<ScenarioConfig | null>(K.lastScenario, null),
+  loadLastScenario: () => migrateScenario(read<ScenarioConfig | null>(K.lastScenario, null)),
   saveLastScenario: (s: ScenarioConfig) => write(K.lastScenario, s),
 
   /** Custom packs are re-validated on load (stored data is untrusted too). */
