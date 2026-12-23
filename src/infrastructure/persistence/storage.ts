@@ -19,11 +19,26 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-function write(key: string, value: unknown): void {
+function write(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
     /* quota or private mode: persistence is best-effort */
+    return false;
+  }
+}
+
+/** Sessions kept on this device; older ones are dropped. */
+export const HISTORY_MAX = 20;
+
+const withoutReplay = ({ replay: _r, ...rest }: HistoryEntry): HistoryEntry => rest;
+
+/** Newest first. Replays are most of the bytes: if storage is full, drop them from the oldest sessions first. */
+function saveHistory(list: HistoryEntry[]): void {
+  const capped = list.slice(0, HISTORY_MAX);
+  for (let keep = capped.length; keep >= 0; keep--) {
+    if (write(K.history, keep === capped.length ? capped : capped.map((h, i) => (i < keep ? h : withoutReplay(h))))) return;
   }
 }
 
@@ -40,8 +55,11 @@ export const storage = {
   saveActive: (r: ActiveSessionRecord) => write(K.active, r),
   clearActive: () => localStorage.removeItem(K.active),
 
-  loadHistory: () => read<HistoryEntry[]>(K.history, []),
-  pushHistory: (e: HistoryEntry) => write(K.history, [e, ...read<HistoryEntry[]>(K.history, [])].slice(0, 30)),
+  loadHistory: () => {
+    const h = read<HistoryEntry[]>(K.history, []);
+    return Array.isArray(h) ? h.slice(0, HISTORY_MAX) : [];
+  },
+  pushHistory: (e: HistoryEntry) => saveHistory([e, ...storage.loadHistory()]),
 
   loadPresets: () => read<Record<string, ScenarioConfig>>(K.presets, {}),
   savePreset: (name: string, s: ScenarioConfig) => write(K.presets, { ...read(K.presets, {}), [name]: s }),
@@ -82,4 +100,12 @@ export interface HistoryEntry {
   purchased: number;
   goldSpent: number;
   durationMs: number;
+  /** Enough to rebuild the session deterministically for the results screen (absent in older entries). */
+  replay?: SavedReplay;
+}
+
+export interface SavedReplay {
+  scenario: ScenarioConfig;
+  rulesetVersion: string;
+  commands: TimedCommand[];
 }

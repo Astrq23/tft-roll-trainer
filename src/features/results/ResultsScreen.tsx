@@ -165,7 +165,7 @@ function LatencyChart({ points }: { points: { rollId: number; ms: number }[] }) 
 }
 
 export function ResultsScreen() {
-  const { ctx, state, commands, startSession, go } = useSession();
+  const { ctx, state, commands, startSession, go, resultsFrom } = useSession();
   const [filters, setFilters] = useState<Set<TrainingEventType>>(
     new Set(["SHOP_REFRESHED", "CHAMPION_PURCHASED", "OPPORTUNITY_MISSED", "OPPORTUNITY_PURCHASED", "WRONG_PURCHASE"]),
   );
@@ -230,7 +230,7 @@ export function ResultsScreen() {
           ← Home
         </button>
         <div className="topnav-title">
-          <span className="kicker">Session results</span>
+          <span className="kicker">{resultsFrom ? `Saved session · ${new Date(resultsFrom).toLocaleString()}` : "Session results"}</span>
           <h1>Stats</h1>
         </div>
         <div className="row-gap">

@@ -11,7 +11,7 @@ import type {
   ScenarioConfig,
   TimedCommand,
 } from "../../../domain/game/types";
-import { storage } from "../../../infrastructure/persistence/storage";
+import { storage, type HistoryEntry } from "../../../infrastructure/persistence/storage";
 import { preloadImages } from "../../../shared/utils/preloadImages";
 import { PREFERRED_PACK_ID, loadBundledPacks } from "../../../data/champions/bundled";
 
@@ -67,6 +67,17 @@ interface SessionStore {
   tryRestore: () => void;
   dismissRestoreNotice: () => void;
   leaveToHome: () => void;
+  /** Rebuilds a saved session from its replay and shows its results. False when it cannot be rebuilt. */
+  openHistory: (entry: HistoryEntry) => boolean;
+  /** finishedAt of the saved session on the results screen; null for a session just played. */
+  resultsFrom: number | null;
+}
+
+/** A saved session can be reopened only if its replay was saved with the ruleset still in use. */
+export function canOpenHistory(entry: HistoryEntry, packs: ChampionPack[]): boolean {
+  const r = entry.replay;
+  if (!r || !Array.isArray(r.commands) || !packs.some((p) => p.id === r.scenario.packId)) return false;
+  return buildContext(r.scenario, packs).ruleset.version === r.rulesetVersion;
 }
 
 export function buildContext(scenario: ScenarioConfig, packs: ChampionPack[]): EngineContext {
@@ -139,6 +150,7 @@ export const useSession = create<SessionStore>((set, get) => {
       purchased: r.opportunities.purchased,
       goldSpent: r.outcome.goldSpent,
       durationMs: r.outcome.sessionDurationMs,
+      replay: { scenario: ctx.scenario, rulesetVersion: ctx.ruleset.version, commands: get().commands },
     });
   };
 
@@ -150,6 +162,7 @@ export const useSession = create<SessionStore>((set, get) => {
     commands: [],
     clock: new SessionClock(),
     restoredNotice: false,
+    resultsFrom: null,
     countdownEnd: null,
     images: { packId: null, done: 0, total: 0 },
     preloadPack: (packId) => {
@@ -184,7 +197,7 @@ export const useSession = create<SessionStore>((set, get) => {
       const countdownMs = opts?.countdownMs ?? START_COUNTDOWN_MS;
       storage.saveLastScenario(scenario);
       void get().preloadPack(scenario.packId);
-      set({ ctx, state, commands: [], clock, screen: "game", lastScenario: scenario, restoredNotice: false, countdownEnd: null });
+      set({ ctx, state, commands: [], clock, screen: "game", lastScenario: scenario, restoredNotice: false, countdownEnd: null, resultsFrom: null });
       // The session stays READY (no shop, clock stopped) until the countdown finishes.
       if (countdownMs > 0) set({ countdownEnd: performance.now() + countdownMs });
       else get().dispatch({ type: "START" });
@@ -239,6 +252,18 @@ export const useSession = create<SessionStore>((set, get) => {
     },
 
     dismissRestoreNotice: () => set({ restoredNotice: false }),
+
+    openHistory: (entry) => {
+      const { packs } = get();
+      if (!entry.replay || !canOpenHistory(entry, packs)) return false;
+      const { scenario, commands } = entry.replay;
+      const ctx = buildContext(scenario, packs);
+      const state = replay(ctx, entry.sessionId, commands);
+      if (state.status !== "COMPLETED") return false;
+      set({ ctx, state, commands, clock: new SessionClock(), screen: "results", resultsFrom: entry.finishedAt, countdownEnd: null });
+      window.scrollTo(0, 0);
+      return true;
+    },
 
     leaveToHome: () => {
       storage.clearActive();

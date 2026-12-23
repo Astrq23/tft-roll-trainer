@@ -79,3 +79,45 @@ export const IconXpSolid = ({ size, className }: P) => (
     <path fill="currentColor" opacity=".8" d="M12 11l9 8h-5l-4-3.5L8 19H3z" />
   </svg>
 );
+
+// Feature icons (home "About" section).
+export const IconOdds = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M4 20V14" />
+    <path d="M10 20V9" />
+    <path d="M16 20V4" />
+    <path d="M22 20H2" />
+  </svg>
+);
+export const IconPool = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+    <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6" />
+    <path d="M18 14.4c1.8.9 3 2.9 3 5.6" />
+  </svg>
+);
+export const IconEye = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+export const IconStars = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" />
+  </svg>
+);
+export const IconReplay = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <path d="M3 12a9 9 0 1 0 3-6.7" />
+    <path d="M3 4v5h5" />
+    <path d="M10 9l5 3-5 3z" />
+  </svg>
+);
+export const IconPhone = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}>
+    <rect x="2" y="7" width="20" height="11" rx="2" />
+    <path d="M18 12.5h.01" />
+  </svg>
+);
