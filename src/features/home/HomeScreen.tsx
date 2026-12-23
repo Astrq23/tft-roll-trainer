@@ -1,23 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ScenarioConfig } from "../../domain/game/types";
-import { storage, type HistoryEntry } from "../../infrastructure/persistence/storage";
+import { storage } from "../../infrastructure/persistence/storage";
 import { requestLandscape } from "../../shared/device/landscape";
-import { Portrait } from "../../shared/components/Portrait";
-import { COST_COLORS, fmtMs } from "../../shared/utils/format";
+import { COST_COLORS } from "../../shared/utils/format";
 import { ARENA_THEME } from "../../theme/arena";
 import { defaultScenario } from "../scenario-setup/SetupScreen";
-import { useSession } from "../standard-game/store/sessionStore";
-import { ABOUT_INTRO, ABOUT_VI, FAQ } from "./about";
-
-function timeAgo(ts: number): string {
-  const s = Math.max(0, (Date.now() - ts) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  return `${Math.floor(s / 86400)} d ago`;
-}
-
-const plural = (k: number, word: string) => `${k} ${word}${k === 1 ? "" : "s"}`;
+import { canOpenHistory, useSession } from "../standard-game/store/sessionStore";
+import { IconEye, IconOdds, IconPhone, IconPool, IconReplay, IconStars } from "../../shared/components/Icons";
+import { ABOUT_INTRO, ABOUT_VI, FAQ, FEATURES, STEPS } from "./about";
+import { TrainingLog } from "./TrainingLog";
 
 interface Drill {
   title: string;
@@ -26,6 +17,8 @@ interface Drill {
   cost: number;
   scenario: Partial<ScenarioConfig>;
 }
+
+const FEATURE_ICON = { odds: IconOdds, pool: IconPool, eye: IconEye, stars: IconStars, replay: IconReplay, phone: IconPhone };
 
 /** One-click drills; the target is a random champion of the given cost. */
 const DRILLS: Drill[] = [
@@ -53,8 +46,8 @@ const DRILLS: Drill[] = [
 ];
 
 export function HomeScreen() {
-  const { go, packs, startSession } = useSession();
-  const history = storage.loadHistory();
+  const { go, packs, startSession, openHistory } = useSession();
+  const [history] = useState(() => storage.loadHistory());
   const defaultPack = packs[0];
   const champ = (packId: string, id: string) =>
     (packs.find((p) => p.id === packId) ?? packs[0]).champions.find((c) => c.id === id) ??
@@ -84,21 +77,38 @@ export function HomeScreen() {
 
   // Highlight the sidebar entry of the section in view.
   const [active, setActive] = useState("play");
+  // After a sidebar click, keep that entry until the user scrolls by hand: a short page can stop
+  // scrolling before the section reaches the top, and the spy would then pick a neighbour.
+  const navLock = useRef(false);
   useEffect(() => {
     const ids = ["play", "history", "about"];
+    const unlock = () => (navLock.current = false);
     const onScroll = () => {
+      if (navLock.current) return;
       const mid = window.innerHeight * 0.4;
       let cur = ids[0];
+      let curTop = -Infinity;
       for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= mid) cur = id;
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        // Sections side by side share a top: the first (left) one stands for that row.
+        if (top != null && top <= mid && top > curTop + 1) (cur = id), (curTop = top);
       }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
+      // At the very bottom the last row may never reach the marker: pick that row (its first section, if two sit side by side).
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        const tops = ids.map((id) => document.getElementById(id)?.getBoundingClientRect().top ?? -Infinity);
+        const lastRow = Math.max(...tops);
+        cur = ids[tops.findIndex((t) => Math.abs(t - lastRow) < 2)];
+      }
       setActive(cur);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const manual = ["wheel", "touchstart", "keydown"] as const;
+    manual.forEach((t) => window.addEventListener(t, unlock, { passive: true }));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      manual.forEach((t) => window.removeEventListener(t, unlock));
+    };
   }, []);
 
   // ---- shared pieces ----
@@ -149,27 +159,47 @@ export function HomeScreen() {
       </div>
     </div>
   );
-  const recent = () => (
-    <section className="panel recent">
-      <div className="panel-head">
-        <h2>Recent sessions</h2>
-        {n > 0 && <span className="hint">{plural(n, "session")}</span>}
-      </div>
-      {n === 0 ? (
-        <p className="recent-fill">No sessions yet. Start a quick drill to see your rolls, misses and speed here.</p>
-      ) : (
-        <SessionTable history={history} champ={champ} compact={false} />
-      )}
-    </section>
-  );
   const about = (
-    <section className="panel about" aria-labelledby="about-title">
-      <div className="panel-head">
-        <h2 id="about-title">About Roll Trainer</h2>
+    <section className="about2" aria-labelledby="about-title" style={{ ["--about-art" as string]: `url(${ARENA_THEME.image})` }}>
+      <header className="about2-head">
+        <span className="eyebrow">About Roll Trainer</span>
+        <h2 id="about-title">Practice the rolldown, not the whole game</h2>
+        <p className="about2-lead">{ABOUT_INTRO}</p>
+        <p lang="vi" className="about2-vi">
+          {ABOUT_VI}
+        </p>
+      </header>
+      <ol className="steps">
+        {STEPS.map((st, i) => (
+          <li key={st.title}>
+            <span className="step-n">{String(i + 1).padStart(2, "0")}</span>
+            <b>{st.title}</b>
+            <span>{st.text}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="features">
+        <h3>What the trainer simulates</h3>
+        <ul>
+          {FEATURES.map((f) => {
+            const Icon = FEATURE_ICON[f.icon];
+            return (
+              <li key={f.title}>
+                <span className="feat-ico">
+                  <Icon size={20} />
+                </span>
+                <b>{f.title}</b>
+                <span>{f.text}</span>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <div className="about-body">
-        <p>{ABOUT_INTRO}</p>
-        <p lang="vi" className="hint">{ABOUT_VI}</p>
+      <div className="faq-head">
+        <h3>Questions</h3>
+        <p>Short answers about the trainer, the shop odds and where your data is kept.</p>
+      </div>
+      <div className="faq-list">
         {FAQ.map((f) => (
           <details key={f.q}>
             <summary>{f.q}</summary>
@@ -198,6 +228,8 @@ export function HomeScreen() {
   ];
   const goTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
+    setActive(id);
+    navLock.current = true;
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -226,7 +258,9 @@ export function HomeScreen() {
           {drillCards("drill-grid")}
         </section>
         <div className="la-below">
-          <div id="history">{recent()}</div>
+          <div id="history">
+            <TrainingLog history={history} champ={champ} canOpen={(h) => canOpenHistory(h, packs)} onOpen={(h) => openHistory(h)} onStart={() => go("setup")} />
+          </div>
           <div id="about">{about}</div>
         </div>
         {foot}
@@ -235,57 +269,3 @@ export function HomeScreen() {
   );
 }
 
-function SessionTable({
-  history,
-  champ,
-  compact,
-}: {
-  history: HistoryEntry[];
-  champ: (packId: string, id: string) => { name: string; cost: number; portraitUrl?: string } | undefined;
-  compact: boolean;
-}) {
-  return (
-    <table className={`table session-table ${compact ? "compact" : ""}`}>
-      <thead>
-        <tr>
-          <th>Result</th>
-          <th>Targets</th>
-          <th className="num">Roll</th>
-          <th className="num">Bought</th>
-          <th className="num">Miss</th>
-          <th className="num">Gold</th>
-          <th className="num">Duration</th>
-          <th className="num">When</th>
-        </tr>
-      </thead>
-      <tbody>
-        {history.slice(0, 10).map((h) => (
-          <tr key={h.sessionId}>
-            <td>
-              <span className={`badge ${h.objectiveCompleted ? "ok" : "fail"}`}>{h.objectiveCompleted ? "Passed" : "Failed"}</span>
-            </td>
-            <td>
-              <span className="s-targets">
-                {h.targets.slice(0, 4).map((id) => {
-                  const c = champ(h.packId, id);
-                  return (
-                    <span key={id} className="s-face" title={c?.name ?? id} style={{ ["--cost-color" as string]: COST_COLORS[c?.cost ?? 1] }}>
-                      <Portrait name={c?.name ?? id} url={c?.portraitUrl} />
-                    </span>
-                  );
-                })}
-                <span className="s-names">{h.targets.map((id) => champ(h.packId, id)?.name ?? id).join(", ")}</span>
-              </span>
-            </td>
-            <td className="num">{h.rolls}</td>
-            <td className="num ok-text">{h.purchased}</td>
-            <td className="num bad-text">{h.missed}</td>
-            <td className="num">{h.goldSpent}</td>
-            <td className="num">{fmtMs(h.durationMs)}</td>
-            <td className="num muted">{timeAgo(h.finishedAt)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
