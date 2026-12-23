@@ -3,6 +3,7 @@ import { Portrait } from "../../shared/components/Portrait";
 import { COST_COLORS, fmtMs } from "../../shared/utils/format";
 import { ARENA_THEME } from "../../theme/arena";
 import { useSession } from "../standard-game/store/sessionStore";
+import { ABOUT_INTRO, ABOUT_VI, FAQ } from "./about";
 
 function timeAgo(ts: number): string {
   const s = Math.max(0, (Date.now() - ts) / 1000);
@@ -46,9 +47,9 @@ export function HomeScreen() {
         <section className="home-main">
           <div className="mode-banner panel" style={{ backgroundImage: `url(${ARENA_THEME.image})` }}>
             <div className="mb-body">
-              <span className="mb-label">Standard Mode</span>
-              <h1>Shop roll practice</h1>
-              <p>Roll, buy, sell and star up against the clock. Every session is recorded: missed opportunities, reaction time and gold efficiency.</p>
+              <span className="mb-label">Teamfight Tactics practice</span>
+              <h1>TFT roll practice</h1>
+              <p>Practice rolldowns against the clock: roll, buy, sell and star up. Every session is recorded: missed opportunities, reaction time and gold efficiency.</p>
               <button className="btn primary big-cta" onClick={() => go("setup")}>
                 Start
               </button>
@@ -109,6 +110,22 @@ export function HomeScreen() {
               </table>
             )}
           </div>
+
+          <section className="panel about" aria-labelledby="about-title">
+            <div className="panel-head">
+              <h2 id="about-title">About Roll Trainer</h2>
+            </div>
+            <div className="about-body">
+              <p>{ABOUT_INTRO}</p>
+              <p lang="vi" className="hint">{ABOUT_VI}</p>
+              {FAQ.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         </section>
 
         <aside className="home-side">

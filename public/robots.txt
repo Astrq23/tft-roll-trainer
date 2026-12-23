@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tft.astrq.io.vn/sitemap.xml

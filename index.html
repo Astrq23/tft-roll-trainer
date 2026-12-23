@@ -2,11 +2,148 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Roll Trainer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TFT Roll Trainer – Rolldown Practice for Teamfight Tactics</title>
+    <meta
+      name="description"
+      content="Free TFT roll practice in your browser: roll the shop against the clock, hit 2★ and 3★ units, scout 7 opponents and track your miss rate."
+    />
+    <link rel="canonical" href="https://tft.astrq.io.vn/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0b0e12" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Roll Trainer" />
+    <meta property="og:url" content="https://tft.astrq.io.vn/" />
+    <meta property="og:title" content="TFT Roll Trainer – Rolldown Practice for Teamfight Tactics" />
+    <meta
+      property="og:description"
+      content="Roll the shop against the clock, hit 2★ and 3★ units and review every missed opportunity. Free, in your browser."
+    />
+    <meta property="og:image" content="https://tft.astrq.io.vn/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Roll Trainer game screen: board, bench, shop and scoreboard" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="vi_VN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TFT Roll Trainer – Rolldown Practice for Teamfight Tactics" />
+    <meta
+      name="twitter:description"
+      content="Roll the shop against the clock, hit 2★ and 3★ units and review every missed opportunity."
+    />
+    <meta name="twitter:image" content="https://tft.astrq.io.vn/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Roll Trainer",
+            "alternateName": "TFT Roll Trainer",
+            "url": "https://tft.astrq.io.vn/",
+            "description": "Free TFT roll practice tool: practice rolldowns for Teamfight Tactics, hit 2★ and 3★ units and review miss rate, reaction time and gold efficiency.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "en",
+            "image": "https://tft.astrq.io.vn/og-image.jpg",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "sameAs": ["https://github.com/Astrq23/tft-roll-trainer"]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a TFT roll trainer?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A practice tool that simulates the Teamfight Tactics shop. You roll, buy and sell under a time limit, and the trainer records every shop where a target champion appeared so you can see what you missed." }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I practice rolldowns?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Pick your target champions, starting gold and level, then roll with D, buy XP with F and sell with E. Copy drills can start with the other copies already on your board and bench, so you practise hitting the last copies of a 3★." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it use real shop odds and a shared pool?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Shop odds follow the player level, and seven simulated opponents hold copies from the same champion pool and keep rolling during the session." }
+              },
+              {
+                "@type": "Question",
+                "name": "Is it free? Does it work on mobile?",
+                "acceptedAnswer": { "@type": "Answer", "text": "It is free with no account. It works in desktop and mobile browsers; on phones the game view turns to landscape. Your history is stored only in your browser." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      /* Shown until the app mounts (and to crawlers that don't run JavaScript). */
+      html, body { background: #0b0e12; color: #d9dfe5; }
+      .seo-fallback { max-width: 760px; margin: 0 auto; padding: 32px 20px; font: 15px/1.6 system-ui, sans-serif; }
+      .seo-fallback h1 { font-size: 28px; margin: 0 0 12px; }
+      .seo-fallback h2 { font-size: 18px; margin: 24px 0 8px; }
+      .seo-fallback a { color: #c8a45a; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="seo-fallback">
+        <h1>TFT Roll Trainer – rolldown practice for Teamfight Tactics</h1>
+        <p>
+          Roll Trainer is a free TFT roll practice tool that runs in your browser. Practice rolldowns for Teamfight
+          Tactics: roll the shop against the clock, hit 2★ and 3★ units, scout seven opponents who share the champion
+          pool, and review your miss rate, reaction time and gold efficiency after every session.
+        </p>
+        <p lang="vi">
+          Công cụ luyện roll TFT miễn phí: tập roll đồ, lên 2★ và 3★, theo dõi tỉ lệ bỏ lỡ và tốc độ phản xạ ngay trên
+          trình duyệt.
+        </p>
+        <h2>Features</h2>
+        <ul>
+          <li>Timed roll drills with configurable gold, level, roll limit and budget</li>
+          <li>Objectives: find a champion, 2★, 3★, collect copies, gold efficiency</li>
+          <li>Seven opponents sharing the champion pool, with a 10-second scouting phase</li>
+          <li>Results: miss rate, response time per shop, gold breakdown and event timeline</li>
+          <li>Keyboard controls: D to roll, F to buy XP, E to sell</li>
+        </ul>
+        <h2>What is a TFT roll trainer?</h2>
+        <p>
+          A practice tool that simulates the Teamfight Tactics shop. You roll, buy and sell under a time limit, and the
+          trainer records every shop where a target champion appeared so you can see what you missed.
+        </p>
+        <h2>How do I practice rolldowns?</h2>
+        <p>
+          Pick your target champions, starting gold and level, then roll with D, buy XP with F and sell with E. Copy
+          drills can start with the other copies already on your board and bench, so you practise hitting the last copies
+          of a 3★.
+        </p>
+        <h2>Does it use real shop odds and a shared pool?</h2>
+        <p>
+          Yes. Shop odds follow the player level, and seven simulated opponents hold copies from the same champion pool
+          and keep rolling during the session.
+        </p>
+        <h2>Is it free? Does it work on mobile?</h2>
+        <p>
+          It is free with no account. It works in desktop and mobile browsers; on phones the game view turns to
+          landscape. Your history is stored only in your browser.
+        </p>
+        <p>
+          Roll Trainer is a fan-made tool, not endorsed by or affiliated with Riot Games. Teamfight Tactics and related
+          artwork are property of Riot Games, Inc. Source code on
+          <a href="https://github.com/Astrq23/tft-roll-trainer">GitHub</a>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
