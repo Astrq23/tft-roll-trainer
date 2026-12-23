@@ -1,0 +1,185 @@
+{
+  "format": "roll-trainer-pack",
+  "formatVersion": 2,
+  "id": "example-season",
+  "name": "Example Season",
+  "version": "1.0.0",
+  "traits": [
+    {
+      "name": "Ironroot",
+      "color": "#7a9a4a",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Tidecaller",
+      "color": "#3aa6c9",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Emberborn",
+      "color": "#e0663a",
+      "breakpoints": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "Vanguard",
+      "color": "#8b98a8",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Duelist",
+      "color": "#d65a5a",
+      "breakpoints": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Arcanist",
+      "color": "#5a7de0",
+      "breakpoints": [
+        2,
+        4
+      ]
+    }
+  ],
+  "rulesetOverrides": {
+    "poolSizeByCost": {
+      "1": 29,
+      "2": 22,
+      "3": 18,
+      "4": 12,
+      "5": 10
+    },
+    "shopOdds": {
+      "7": [
+        19,
+        30,
+        35,
+        15,
+        1
+      ],
+      "8": [
+        16,
+        20,
+        35,
+        25,
+        4
+      ]
+    }
+  },
+  "champions": [
+    {
+      "id": "brannik",
+      "name": "Brannik",
+      "cost": 1,
+      "traits": [
+        "Ironroot",
+        "Vanguard"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "sela",
+      "name": "Sela",
+      "cost": 1,
+      "traits": [
+        "Tidecaller",
+        "Arcanist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "tovric",
+      "name": "Tovric",
+      "cost": 1,
+      "traits": [
+        "Emberborn",
+        "Duelist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "garran",
+      "name": "Garran",
+      "cost": 2,
+      "traits": [
+        "Ironroot",
+        "Duelist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "saffi",
+      "name": "Saffi",
+      "cost": 2,
+      "traits": [
+        "Emberborn",
+        "Arcanist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "taren",
+      "name": "Taren",
+      "cost": 3,
+      "traits": [
+        "Ironroot",
+        "Arcanist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "junosark",
+      "name": "Junosark",
+      "cost": 3,
+      "traits": [
+        "Tidecaller",
+        "Vanguard"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "sivren",
+      "name": "Sivren",
+      "cost": 4,
+      "traits": [
+        "Emberborn",
+        "Duelist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    },
+    {
+      "id": "valdis",
+      "name": "Valdis",
+      "cost": 5,
+      "traits": [
+        "Ironroot",
+        "Duelist"
+      ],
+      "setId": "example-season",
+      "isEnabled": true
+    }
+  ]
+}

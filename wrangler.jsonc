@@ -1,0 +1,7 @@
+{
+  "name": "tft-trainer",
+  "compatibility_date": "2026-12-17",
+  // Static site only: Vite build output, no Worker script.
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "tft.astrq.io.vn", "custom_domain": true }]
+}

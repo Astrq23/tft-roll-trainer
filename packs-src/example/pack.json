@@ -1,0 +1,9 @@
+{
+  "id": "example-season",
+  "name": "Example Season",
+  "version": "1.0.0",
+  "rulesetOverrides": {
+    "poolSizeByCost": { "1": 29, "2": 22, "3": 18, "4": 12, "5": 10 },
+    "shopOdds": { "7": [19, 30, 35, 15, 1], "8": [16, 20, 35, 25, 4] }
+  }
+}

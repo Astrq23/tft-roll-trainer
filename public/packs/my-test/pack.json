@@ -1,0 +1,1403 @@
+{
+  "format": "roll-trainer-pack",
+  "formatVersion": 2,
+  "id": "my-test",
+  "name": "Set 19",
+  "version": "1.0.0",
+  "traits": [
+    {
+      "name": "Akali True Damage",
+      "iconUrl": "/packs/my-test/img/traits__DA_Akali_TrueDamage19_UniqueTrait.3247b65d.webp"
+    },
+    {
+      "name": "Alistar",
+      "iconUrl": "/packs/my-test/img/traits__DA_Alistar19_UniqueTrait.c11c6704.webp"
+    },
+    {
+      "name": "Amumu",
+      "iconUrl": "/packs/my-test/img/traits__DA_Amumu19_UniqueTrait.82a47204.webp"
+    },
+    {
+      "name": "Arcanist",
+      "iconUrl": "/packs/my-test/img/traits__DA_Arcanist19.438bf079.webp"
+    },
+    {
+      "name": "Baron Nashor",
+      "iconUrl": "/packs/my-test/img/traits__DA_BaronNashor19_UniqueTrait.33a4520b.webp"
+    },
+    {
+      "name": "Bodyguard",
+      "iconUrl": "/packs/my-test/img/traits__DA_Bodyguard19.04f75fa9.webp"
+    },
+    {
+      "name": "Choreographer",
+      "iconUrl": "/packs/my-test/img/traits__DA_Choreographer19.4e0010e3.webp"
+    },
+    {
+      "name": "Collab",
+      "iconUrl": "/packs/my-test/img/traits__DA_Collab19.b20bcf89.webp"
+    },
+    {
+      "name": "Demon Vision",
+      "iconUrl": "/packs/my-test/img/traits__DA_DemonVision19.35e2f8b8.webp"
+    },
+    {
+      "name": "Dr Mundo",
+      "iconUrl": "/packs/my-test/img/traits__DA_DrMundo19_UniqueTrait.dbbe7678.webp"
+    },
+    {
+      "name": "EDM",
+      "iconUrl": "/packs/my-test/img/traits__DA_EDM19.c3de7620.webp"
+    },
+    {
+      "name": "Encore",
+      "iconUrl": "/packs/my-test/img/traits__DA_Encore19.419d8638.webp"
+    },
+    {
+      "name": "Frontman",
+      "iconUrl": "/packs/my-test/img/traits__DA_Frontman19.a9b0b511.webp"
+    },
+    {
+      "name": "Garen",
+      "iconUrl": "/packs/my-test/img/traits__DA_Garen19_UniqueTrait.0ad07f83.webp"
+    },
+    {
+      "name": "Glitter Bomb",
+      "iconUrl": "/packs/my-test/img/traits__DA_GlitterBomb19.52dcdac1.webp"
+    },
+    {
+      "name": "Gwen",
+      "iconUrl": "/packs/my-test/img/traits__DA_Gwen19_UniqueTrait.7197cfbd.webp"
+    },
+    {
+      "name": "Heartsteel",
+      "iconUrl": "/packs/my-test/img/traits__DA_Heartsteel19.6abb41da.webp"
+    },
+    {
+      "name": "Heavenscale",
+      "iconUrl": "/packs/my-test/img/traits__DA_Heavenscale19.d25af6c8.webp"
+    },
+    {
+      "name": "Hitmaker",
+      "iconUrl": "/packs/my-test/img/traits__DA_Hitmaker19.faa8ddaa.webp"
+    },
+    {
+      "name": "Illbeats",
+      "iconUrl": "/packs/my-test/img/traits__DA_Illbeats19.bafc1e3b.webp"
+    },
+    {
+      "name": "Ionic Spark",
+      "iconUrl": "/packs/my-test/img/traits__DA_IonicSpark19.43a678ba.webp"
+    },
+    {
+      "name": "Janna",
+      "iconUrl": "/packs/my-test/img/traits__DA_Janna19_UniqueTrait.79139ac3.webp"
+    },
+    {
+      "name": "Jazz",
+      "iconUrl": "/packs/my-test/img/traits__DA_Jazz19.a4d0d760.webp"
+    },
+    {
+      "name": "Juggernaut",
+      "iconUrl": "/packs/my-test/img/traits__DA_Juggernaut19.9b11c61a.webp"
+    },
+    {
+      "name": "KDA",
+      "iconUrl": "/packs/my-test/img/traits__DA_KDA19.d4cc2d34.webp"
+    },
+    {
+      "name": "Malzahar",
+      "iconUrl": "/packs/my-test/img/traits__DA_Malzahar19_UniqueTrait.839901d7.webp"
+    },
+    {
+      "name": "Manager",
+      "iconUrl": "/packs/my-test/img/traits__DA_Manager19.4db2b903.webp"
+    },
+    {
+      "name": "Miss Fortune",
+      "iconUrl": "/packs/my-test/img/traits__DA_MissFortune19_UniqueTrait.b8772f50.webp"
+    },
+    {
+      "name": "Mosher",
+      "iconUrl": "/packs/my-test/img/traits__DA_Mosher19.f5d40f19.webp"
+    },
+    {
+      "name": "Mystic Instrument",
+      "iconUrl": "/packs/my-test/img/traits__DA_MysticInstrument19.839901d7.webp"
+    },
+    {
+      "name": "Nidalee",
+      "iconUrl": "/packs/my-test/img/traits__DA_Nidalee19_UniqueTrait.892ae29f.webp"
+    },
+    {
+      "name": "Nunu",
+      "iconUrl": "/packs/my-test/img/traits__DA_Nunu19_UniqueTrait.3d533614.webp"
+    },
+    {
+      "name": "Ocean Song",
+      "iconUrl": "/packs/my-test/img/traits__DA_OceanSong19.a4e1c588.webp"
+    },
+    {
+      "name": "Pentakill",
+      "iconUrl": "/packs/my-test/img/traits__DA_Pentakill19.2b375090.webp"
+    },
+    {
+      "name": "Prodigy",
+      "iconUrl": "/packs/my-test/img/traits__DA_Prodigy19.8ed789f0.webp"
+    },
+    {
+      "name": "Rakan",
+      "iconUrl": "/packs/my-test/img/traits__DA_Rakan19_UniqueTrait.22f4b70a.webp"
+    },
+    {
+      "name": "Rell",
+      "iconUrl": "/packs/my-test/img/traits__DA_Rell19_UniqueTrait.32af53d8.webp"
+    },
+    {
+      "name": "Renegade",
+      "iconUrl": "/packs/my-test/img/traits__DA_Renegade19.4074ff5d.webp"
+    },
+    {
+      "name": "Rn B",
+      "iconUrl": "/packs/my-test/img/traits__DA_RnB19.f6a64511.webp"
+    },
+    {
+      "name": "Seraphine Indie Trait",
+      "iconUrl": "/packs/my-test/img/traits__DA_Seraphine19_IndieTrait.fbf0bfd6.webp"
+    },
+    {
+      "name": "Seraphine Rising Star Trait",
+      "iconUrl": "/packs/my-test/img/traits__DA_Seraphine19_RisingStarTrait.0086230a.webp"
+    },
+    {
+      "name": "Seraphine Superstar Trait",
+      "iconUrl": "/packs/my-test/img/traits__DA_Seraphine19_SuperstarTrait.a93b2062.webp"
+    },
+    {
+      "name": "Sona",
+      "iconUrl": "/packs/my-test/img/traits__DA_Sona19_UniqueTrait.457ad870.webp"
+    },
+    {
+      "name": "Swiftstriker",
+      "iconUrl": "/packs/my-test/img/traits__DA_Swiftstriker19.404cb320.webp"
+    },
+    {
+      "name": "Teemo",
+      "iconUrl": "/packs/my-test/img/traits__DA_Teemo19_UniqueTrait.333f4d55.webp"
+    },
+    {
+      "name": "Trickshot",
+      "iconUrl": "/packs/my-test/img/traits__DA_Trickshot19.59c7a99e.webp"
+    },
+    {
+      "name": "True Damage",
+      "iconUrl": "/packs/my-test/img/traits__DA_TrueDamage19.3d7ca32f.webp"
+    },
+    {
+      "name": "Twisted Fate",
+      "iconUrl": "/packs/my-test/img/traits__DA_TwistedFate19_UniqueTrait.8ab5b447.webp"
+    },
+    {
+      "name": "Virtuosos",
+      "iconUrl": "/packs/my-test/img/traits__DA_Virtuosos19.3a598e0c.webp"
+    },
+    {
+      "name": "Zeri",
+      "iconUrl": "/packs/my-test/img/traits__DA_Zeri19_UniqueTrait.29987303.webp"
+    }
+  ],
+  "rulesetOverrides": {
+    "poolSizeByCost": {
+      "1": 30,
+      "2": 25,
+      "3": 18,
+      "4": 10,
+      "5": 9
+    },
+    "shopOdds": {
+      "1": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "2": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "3": [
+        75,
+        25,
+        0,
+        0,
+        0
+      ],
+      "4": [
+        55,
+        30,
+        15,
+        0,
+        0
+      ],
+      "5": [
+        45,
+        33,
+        20,
+        2,
+        0
+      ],
+      "6": [
+        30,
+        40,
+        25,
+        5,
+        0
+      ],
+      "7": [
+        19,
+        30,
+        40,
+        10,
+        1
+      ],
+      "8": [
+        17,
+        24,
+        32,
+        24,
+        3
+      ],
+      "9": [
+        15,
+        18,
+        25,
+        30,
+        12
+      ],
+      "10": [
+        5,
+        10,
+        20,
+        40,
+        25
+      ]
+    }
+  },
+  "champions": [
+    {
+      "id": "ahri",
+      "name": "Ahri",
+      "cost": 4,
+      "traits": [
+        "KDA",
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_19_Ahri.b7dc322c.webp",
+      "splashUrl": "/packs/my-test/img/DA_19_Ahri_Splash.b9299580.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "akali-kda",
+      "name": "Akali KDA",
+      "cost": 5,
+      "traits": [
+        "KDA"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_AkaliKDA19.af45ba51.webp",
+      "splashUrl": "/packs/my-test/img/DA_AkaliKDA19_Splash.3cbf32bc.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "akali-true-damage",
+      "name": "Akali True Damage",
+      "cost": 5,
+      "traits": [
+        "Akali True Damage",
+        "True Damage"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Akali_TrueDamage19.f45b554b.webp",
+      "splashUrl": "/packs/my-test/img/DA_Akali_TrueDamage19_Splash.bfcbabe9.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "alistar",
+      "name": "Alistar",
+      "cost": 4,
+      "traits": [
+        "Alistar"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Alistar19.f5c08748.webp",
+      "splashUrl": "/packs/my-test/img/DA_Alistar19_Splash.1a546bf5.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "alune",
+      "name": "Alune",
+      "cost": 4,
+      "traits": [
+        "Heartsteel",
+        "Manager",
+        "Prodigy"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Alune19.c497fb28.webp",
+      "splashUrl": "/packs/my-test/img/DA_Alune19_Splash.d25a8466.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "amumu",
+      "name": "Amumu",
+      "cost": 3,
+      "traits": [
+        "Amumu"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Amumu19.3c9ffb4f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Amumu19_Splash.6e85341d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "annie",
+      "name": "Annie",
+      "cost": 2,
+      "traits": [
+        "Arcanist",
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Annie19.7081e8b8.webp",
+      "splashUrl": "/packs/my-test/img/DA_Annie19_Splash.808075aa.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "aphelios",
+      "name": "Aphelios",
+      "cost": 5,
+      "traits": [
+        "Heartsteel"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Aphelios19.c2b04a50.webp",
+      "splashUrl": "/packs/my-test/img/DA_Aphelios19_Splash.632ae75e.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "ashe",
+      "name": "Ashe",
+      "cost": 2,
+      "traits": [
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Ashe19.97661a7b.webp",
+      "splashUrl": "/packs/my-test/img/DA_Ashe19_Splash.629e6a41.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "cost": 4,
+      "traits": [
+        "Ionic Spark",
+        "Renegade"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Aurora19.6d7145e2.webp",
+      "splashUrl": "/packs/my-test/img/DA_Aurora19_Splash.a9139f48.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "cost": 3,
+      "traits": [
+        "Jazz",
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Bard19.acde1d3f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Bard19_Splash.05834aca.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "braum",
+      "name": "Braum",
+      "cost": 3,
+      "traits": [
+        "Illbeats",
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Braum19.90e64794.webp",
+      "splashUrl": "/packs/my-test/img/DA_Braum19_Splash.f94e54c4.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "briar",
+      "name": "Briar",
+      "cost": 3,
+      "traits": [
+        "Ionic Spark"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Briar19.8fc7d2d0.webp",
+      "splashUrl": "/packs/my-test/img/DA_Briar19_Splash.a93e42fb.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "camille",
+      "name": "Camille",
+      "cost": 2,
+      "traits": [],
+      "portraitUrl": "/packs/my-test/img/DA_Camille19.71a07bbb.webp",
+      "splashUrl": "/packs/my-test/img/DA_Camille19_Splash.443f55b3.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "dr-mundo",
+      "name": "Dr Mundo",
+      "cost": 5,
+      "traits": [
+        "Dr Mundo",
+        "Manager"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_DrMundo19.865124de.webp",
+      "splashUrl": "/packs/my-test/img/DA_DrMundo19_Splash.0ca7531d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "draven",
+      "name": "Draven",
+      "cost": 3,
+      "traits": [
+        "Illbeats",
+        "Trickshot"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Draven19.81fad4c0.webp",
+      "splashUrl": "/packs/my-test/img/DA_Draven19_Splash.9d20654b.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "ekko",
+      "name": "Ekko",
+      "cost": 3,
+      "traits": [
+        "True Damage",
+        "Juggernaut",
+        "Prodigy"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Ekko19.27bd70dc.webp",
+      "splashUrl": "/packs/my-test/img/DA_Ekko19_Splash.d6897c08.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "elise",
+      "name": "Elise",
+      "cost": 1,
+      "traits": [
+        "Ionic Spark",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Elise19.ce312d9c.webp",
+      "splashUrl": "/packs/my-test/img/DA_Elise19_Splash.c17385c9.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "evelynn",
+      "name": "Evelynn",
+      "cost": 3,
+      "traits": [
+        "KDA",
+        "Renegade"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Evelynn19.93e1f0cb.webp",
+      "splashUrl": "/packs/my-test/img/DA_Evelynn19_Splash.a51ef927.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "ezreal",
+      "name": "Ezreal",
+      "cost": 2,
+      "traits": [
+        "Heartsteel",
+        "Encore"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Ezreal19.f90b614e.webp",
+      "splashUrl": "/packs/my-test/img/DA_Ezreal19_Splash.0b767d34.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "galio",
+      "name": "Galio",
+      "cost": 3,
+      "traits": [
+        "Jazz",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Galio19.532c0ff6.webp",
+      "splashUrl": "/packs/my-test/img/DA_Galio19_Splash.ae613bdc.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "garen",
+      "name": "Garen",
+      "cost": 4,
+      "traits": [
+        "Garen",
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Garen19.8283a5b6.webp",
+      "splashUrl": "/packs/my-test/img/DA_Garen19_Splash.0764e0cc.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "gnar",
+      "name": "Gnar",
+      "cost": 1,
+      "traits": [
+        "Pentakill",
+        "Trickshot"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Gnar19.5c73b472.webp",
+      "splashUrl": "/packs/my-test/img/DA_Gnar19_Splash.9e1d341e.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "gragas",
+      "name": "Gragas",
+      "cost": 2,
+      "traits": [
+        "KDA",
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Gragas19.c1f36b9d.webp",
+      "splashUrl": "/packs/my-test/img/DA_Gragas19_Splash.804e1ddf.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "graves",
+      "name": "Graves",
+      "cost": 4,
+      "traits": [
+        "Renegade"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Graves19.ab6a2980.webp",
+      "splashUrl": "/packs/my-test/img/DA_Graves19_Splash.fb4a6a25.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "gwen",
+      "name": "Gwen",
+      "cost": 5,
+      "traits": [
+        "Gwen"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Gwen19.57ef14c1.webp",
+      "splashUrl": "/packs/my-test/img/DA_Gwen19_Splash.c812c94c.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "illaoi",
+      "name": "Illaoi",
+      "cost": 2,
+      "traits": [
+        "Illbeats",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Illaoi19.8b2faa2f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Illaoi19_Splash.d8c7cca6.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "janna",
+      "name": "Janna",
+      "cost": 5,
+      "traits": [
+        "Janna",
+        "Prodigy"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Janna19.a5ef7089.webp",
+      "splashUrl": "/packs/my-test/img/DA_Janna19_Splash.8459327d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "jax",
+      "name": "Jax",
+      "cost": 2,
+      "traits": [
+        "EDM",
+        "Bodyguard",
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Jax19.62450ef3.webp",
+      "splashUrl": "/packs/my-test/img/DA_Jax19_Splash.c5a1b3b7.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "jhin",
+      "name": "Jhin",
+      "cost": 4,
+      "traits": [
+        "Encore"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Jhin19.facb1452.webp",
+      "splashUrl": "/packs/my-test/img/DA_Jhin19_Splash.eda1fb9b.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "jinx",
+      "name": "Jinx",
+      "cost": 4,
+      "traits": [
+        "Ionic Spark",
+        "Hitmaker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Jinx19.ffff1e3d.webp",
+      "splashUrl": "/packs/my-test/img/DA_Jinx19_Splash.d62f75b4.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "ksante",
+      "name": "KSante",
+      "cost": 3,
+      "traits": [
+        "Heartsteel",
+        "Bodyguard"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_KSante19.8a253e87.webp",
+      "splashUrl": "/packs/my-test/img/DA_KSante19_Splash.b3fd2457.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "kaisa",
+      "name": "Kaisa",
+      "cost": 3,
+      "traits": [
+        "KDA",
+        "Trickshot"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Kaisa19.acb17d3e.webp",
+      "splashUrl": "/packs/my-test/img/DA_Kaisa19_Splash.16458d9e.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "karthus",
+      "name": "Karthus",
+      "cost": 2,
+      "traits": [
+        "Pentakill",
+        "Arcanist"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Karthus19.16478ee3.webp",
+      "splashUrl": "/packs/my-test/img/DA_Karthus19_Splash.0716edeb.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "katarina",
+      "name": "Katarina",
+      "cost": 1,
+      "traits": [],
+      "portraitUrl": "/packs/my-test/img/DA_Katarina19.8a3288c7.webp",
+      "splashUrl": "/packs/my-test/img/DA_Katarina19_Splash.8722122d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "kayle",
+      "name": "Kayle",
+      "cost": 4,
+      "traits": [
+        "Pentakill",
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Kayle19.9fe4429f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Kayle19_Splash.08af4e47.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "kayn",
+      "name": "Kayn",
+      "cost": 1,
+      "traits": [
+        "Heartsteel"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Kayn19.7dacb648.webp",
+      "splashUrl": "/packs/my-test/img/DA_Kayn19_Splash.f27f7abc.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "kennen",
+      "name": "Kennen",
+      "cost": 1,
+      "traits": [
+        "True Damage",
+        "Bodyguard"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Kennen19.9ce2457e.webp",
+      "splashUrl": "/packs/my-test/img/DA_Kennen19_Splash.0799e634.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "kobuko",
+      "name": "Kobuko",
+      "cost": 1,
+      "traits": [
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Kobuko19.f3c99da2.webp",
+      "splashUrl": "/packs/my-test/img/DA_Kobuko19_Splash.3ef0823d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "lee-sin",
+      "name": "Lee Sin",
+      "cost": 5,
+      "traits": [],
+      "portraitUrl": "/packs/my-test/img/DA_LeeSin19.fa639bae.webp",
+      "splashUrl": "/packs/my-test/img/DA_LeeSin19_Splash.75f2335a.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "leona",
+      "name": "Leona",
+      "cost": 4,
+      "traits": [
+        "KDA",
+        "Bodyguard",
+        "Manager"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Leona19.a0489384.webp",
+      "splashUrl": "/packs/my-test/img/DA_Leona19_Splash.19931860.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "lillia",
+      "name": "Lillia",
+      "cost": 1,
+      "traits": [
+        "KDA",
+        "Bodyguard"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Lillia19.a88de8d1.webp",
+      "splashUrl": "/packs/my-test/img/DA_Lillia19_Splash.5ab02ca2.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "locke",
+      "name": "Locke",
+      "cost": 4,
+      "traits": [
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Locke19.eca12780.webp",
+      "splashUrl": "/packs/my-test/img/DA_Locke19_Splash.f4ed709e.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "lucian",
+      "name": "Lucian",
+      "cost": 2,
+      "traits": [
+        "Jazz",
+        "Hitmaker",
+        "Encore"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Lucian19.db458e7a.webp",
+      "splashUrl": "/packs/my-test/img/DA_Lucian19_Splash.fd4721ad.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "lulu",
+      "name": "Lulu",
+      "cost": 2,
+      "traits": [
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Lulu19.db50f86f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Lulu19_Splash.ec70d60d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "cost": 2,
+      "traits": [
+        "Ionic Spark",
+        "Prodigy"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Lux19.1d9d3dc7.webp",
+      "splashUrl": "/packs/my-test/img/DA_Lux19_Splash.1405d777.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "malzahar",
+      "name": "Malzahar",
+      "cost": 3,
+      "traits": [
+        "Prodigy"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Malzahar19.bf966639.webp",
+      "splashUrl": "/packs/my-test/img/DA_Malzahar19_Splash.3e951f00.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "mel",
+      "name": "Mel",
+      "cost": 4,
+      "traits": [
+        "Rn B",
+        "Arcanist"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Mel19.3ae57f7d.webp",
+      "splashUrl": "/packs/my-test/img/DA_Mel19_Splash.ed2a100c.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "miss-fortune",
+      "name": "Miss Fortune",
+      "cost": 5,
+      "traits": [
+        "Hitmaker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_MissFortune19.3190eab8.webp",
+      "splashUrl": "/packs/my-test/img/DA_MissFortune19_Splash.2d74cef2.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "mordekaiser",
+      "name": "Mordekaiser",
+      "cost": 5,
+      "traits": [
+        "Pentakill"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Mordekaiser19.640499e1.webp",
+      "splashUrl": "/packs/my-test/img/DA_Mordekaiser19_Splash.194affc4.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "nasus",
+      "name": "Nasus",
+      "cost": 2,
+      "traits": [
+        "Bodyguard"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Nasus19.aeb303de.webp",
+      "splashUrl": "/packs/my-test/img/DA_Nasus19_Splash.888148a8.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "neeko",
+      "name": "Neeko",
+      "cost": 1,
+      "traits": [
+        "KDA",
+        "Encore",
+        "Prodigy"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Neeko19.a6fa32df.webp",
+      "splashUrl": "/packs/my-test/img/DA_Neeko19_Splash.e599cf43.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "nidalee",
+      "name": "Nidalee",
+      "cost": 5,
+      "traits": [
+        "Nidalee",
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Nidalee19.865a6a15.webp",
+      "splashUrl": "/packs/my-test/img/DA_Nidalee19_Splash.43009938.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "nunu",
+      "name": "Nunu",
+      "cost": 5,
+      "traits": [
+        "Nunu",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Nunu19.6bb41db6.webp",
+      "splashUrl": "/packs/my-test/img/DA_Nunu19_Splash.b5ddf05f.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "olaf",
+      "name": "Olaf",
+      "cost": 1,
+      "traits": [
+        "Pentakill",
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Olaf19.15039d88.webp",
+      "splashUrl": "/packs/my-test/img/DA_Olaf19_Splash.374f653e.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "pyke",
+      "name": "Pyke",
+      "cost": 5,
+      "traits": [
+        "Renegade"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Pyke19.0b3ade7f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Pyke19_Splash.c4108175.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "qiyana",
+      "name": "Qiyana",
+      "cost": 2,
+      "traits": [
+        "True Damage",
+        "Renegade"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Qiyana19.10cb12e2.webp",
+      "splashUrl": "/packs/my-test/img/DA_Qiyana19_Splash.686caba9.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "rell",
+      "name": "Rell",
+      "cost": 5,
+      "traits": [
+        "Rn B"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Rell19.a34234c6.webp",
+      "splashUrl": "/packs/my-test/img/DA_Rell19_Splash.4c525934.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "renata-glasc",
+      "name": "Renata Glasc",
+      "cost": 2,
+      "traits": [
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_RenataGlasc19.f296556d.webp",
+      "splashUrl": "/packs/my-test/img/DA_RenataGlasc19_Splash.7a844e72.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "renekton",
+      "name": "Renekton",
+      "cost": 2,
+      "traits": [
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Renekton19.809c6525.webp",
+      "splashUrl": "/packs/my-test/img/DA_Renekton19_Splash.135cb67b.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "samira",
+      "name": "Samira",
+      "cost": 2,
+      "traits": [
+        "Renegade",
+        "Trickshot"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Samira19.5acb889e.webp",
+      "splashUrl": "/packs/my-test/img/DA_Samira19_Splash.56efb197.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "seraphine-indie",
+      "name": "Seraphine Indie",
+      "cost": 2,
+      "traits": [
+        "Seraphine Indie Trait"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Seraphine19_Indie.19c10e16.webp",
+      "splashUrl": "/packs/my-test/img/DA_Seraphine19_Indie_Splash.ce9d9994.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "sett",
+      "name": "Sett",
+      "cost": 1,
+      "traits": [
+        "Heartsteel",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Sett19.c9719641.webp",
+      "splashUrl": "/packs/my-test/img/DA_Sett19_Splash.15ae48ec.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "shyvana",
+      "name": "Shyvana",
+      "cost": 4,
+      "traits": [
+        "Ionic Spark",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Shyvana19.e86db296.webp",
+      "splashUrl": "/packs/my-test/img/DA_Shyvana19_Splash.4204fdfc.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "swain",
+      "name": "Swain",
+      "cost": 3,
+      "traits": [
+        "Arcanist",
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Swain19.ce21067e.webp",
+      "splashUrl": "/packs/my-test/img/DA_Swain19_Splash.9e62961b.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "syndra",
+      "name": "Syndra",
+      "cost": 3,
+      "traits": [
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Syndra19.cc74d352.webp",
+      "splashUrl": "/packs/my-test/img/DA_Syndra19_Splash.2c30c077.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "taliyah",
+      "name": "Taliyah",
+      "cost": 5,
+      "traits": [
+        "Encore"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Taliyah19.063560e5.webp",
+      "splashUrl": "/packs/my-test/img/DA_Taliyah19_Splash.9076be65.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "taric",
+      "name": "Taric",
+      "cost": 1,
+      "traits": [
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Taric19.167f4751.webp",
+      "splashUrl": "/packs/my-test/img/DA_Taric19_Splash.9d63a6a7.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "teemo",
+      "name": "Teemo",
+      "cost": 5,
+      "traits": [],
+      "portraitUrl": "/packs/my-test/img/DA_Teemo19.f89cba53.webp",
+      "splashUrl": "/packs/my-test/img/DA_Teemo19_Splash.d820bb87.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "thresh",
+      "name": "Thresh",
+      "cost": 4,
+      "traits": [
+        "Frontman"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Thresh19.0d37a5e7.webp",
+      "splashUrl": "/packs/my-test/img/DA_Thresh19_Splash.2b103622.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "tibbers",
+      "name": "Tibbers",
+      "cost": 3,
+      "traits": [
+        "Ionic Spark",
+        "Bodyguard"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Tibbers19.1ea7813b.webp",
+      "splashUrl": "/packs/my-test/img/DA_Tibbers19_Splash.15f99500.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "tristana",
+      "name": "Tristana",
+      "cost": 2,
+      "traits": [
+        "Hitmaker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Tristana19.58bf2136.webp",
+      "splashUrl": "/packs/my-test/img/DA_Tristana19_Splash.e280331a.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "twisted-fate",
+      "name": "Twisted Fate",
+      "cost": 5,
+      "traits": [
+        "Trickshot"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_TwistedFate19.6fb2ba64.webp",
+      "splashUrl": "/packs/my-test/img/DA_TwistedFate19_Splash.898884fb.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "varus",
+      "name": "Varus",
+      "cost": 1,
+      "traits": [
+        "Encore"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Varus19.58a9b844.webp",
+      "splashUrl": "/packs/my-test/img/DA_Varus19_Splash.3f99af1d.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "vayne",
+      "name": "Vayne",
+      "cost": 4,
+      "traits": [
+        "Trickshot"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Vayne19.2b2d123f.webp",
+      "splashUrl": "/packs/my-test/img/DA_Vayne19_Splash.8d6a2ab4.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "vi",
+      "name": "Vi",
+      "cost": 5,
+      "traits": [
+        "EDM",
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Vi19.c32c0ced.webp",
+      "splashUrl": "/packs/my-test/img/DA_Vi19_Splash.999a56da.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "viego",
+      "name": "Viego",
+      "cost": 3,
+      "traits": [
+        "Pentakill",
+        "Choreographer"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Viego19.f462dd95.webp",
+      "splashUrl": "/packs/my-test/img/DA_Viego19_Splash.bac830bf.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "vladimir",
+      "name": "Vladimir",
+      "cost": 5,
+      "traits": [
+        "Arcanist"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Vladimir19.1347deec.webp",
+      "splashUrl": "/packs/my-test/img/DA_Vladimir19_Splash.a0df35f6.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "wukong",
+      "name": "Wukong",
+      "cost": 4,
+      "traits": [],
+      "portraitUrl": "/packs/my-test/img/DA_Wukong19.3267af7a.webp",
+      "splashUrl": "/packs/my-test/img/DA_Wukong19_Splash.d87e3c81.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "xayah",
+      "name": "Xayah",
+      "cost": 4,
+      "traits": [
+        "Hitmaker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Xayah19.8ec0922e.webp",
+      "splashUrl": "/packs/my-test/img/DA_Xayah19_Splash.63148956.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "yasuo",
+      "name": "Yasuo",
+      "cost": 4,
+      "traits": [
+        "True Damage"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Yasuo19.4bcf92b9.webp",
+      "splashUrl": "/packs/my-test/img/DA_Yasuo19_Splash.30fc027f.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "yone",
+      "name": "Yone",
+      "cost": 4,
+      "traits": [
+        "Heartsteel"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Yone19.b1b60829.webp",
+      "splashUrl": "/packs/my-test/img/DA_Yone19_Splash.3532b32c.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "yorick",
+      "name": "Yorick",
+      "cost": 4,
+      "traits": [
+        "Pentakill",
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Yorick19.b2bf95ad.webp",
+      "splashUrl": "/packs/my-test/img/DA_Yorick19_Splash.01ef28f1.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "yunara",
+      "name": "Yunara",
+      "cost": 1,
+      "traits": [
+        "Ionic Spark",
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Yunara19.cf92cf24.webp",
+      "splashUrl": "/packs/my-test/img/DA_Yunara19_Splash.2000ba68.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "yuumi",
+      "name": "Yuumi",
+      "cost": 4,
+      "traits": [
+        "Illbeats",
+        "Encore"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Yuumi19.f5468a26.webp",
+      "splashUrl": "/packs/my-test/img/DA_Yuumi19_Splash.88488ffe.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "zac",
+      "name": "Zac",
+      "cost": 4,
+      "traits": [
+        "Juggernaut"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Zac19.6cbb5c6a.webp",
+      "splashUrl": "/packs/my-test/img/DA_Zac19_Splash.9689599a.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "zeri",
+      "name": "Zeri",
+      "cost": 5,
+      "traits": [
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Zeri19.bce85480.webp",
+      "splashUrl": "/packs/my-test/img/DA_Zeri19_Splash.58d9b95a.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "ziggs",
+      "name": "Ziggs",
+      "cost": 1,
+      "traits": [
+        "Arcanist",
+        "Swiftstriker"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Ziggs19.9dc3b0c8.webp",
+      "splashUrl": "/packs/my-test/img/DA_Ziggs19_Splash.d691da61.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "cost": 1,
+      "traits": [
+        "Arcanist"
+      ],
+      "portraitUrl": "/packs/my-test/img/DA_Zoe19.4744dbbe.webp",
+      "splashUrl": "/packs/my-test/img/DA_Zoe19_Splash.2eceb3af.webp",
+      "setId": "my-test",
+      "isEnabled": true
+    }
+  ]
+}

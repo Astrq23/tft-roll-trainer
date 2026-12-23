@@ -1,0 +1,264 @@
+import { create } from "zustand";
+import { RULESETS, STANDARD_RULESET } from "../../../data/rulesets/standard";
+import { buildReport } from "../../../domain/analytics/metrics";
+import { applyCommand, createInitialState, replay } from "../../../domain/game/engine";
+import type {
+  ChampionPack,
+  EngineContext,
+  EngineResult,
+  GameCommand,
+  GameState,
+  ScenarioConfig,
+  TimedCommand,
+} from "../../../domain/game/types";
+import { storage } from "../../../infrastructure/persistence/storage";
+import { preloadImages } from "../../../shared/utils/preloadImages";
+import { PREFERRED_PACK_ID, loadBundledPacks } from "../../../data/champions/bundled";
+
+export type Screen = "home" | "setup" | "game" | "results";
+
+/** Monotonic session clock: excludes paused time and never depends on render count. */
+class SessionClock {
+  private accumulated = 0;
+  private runningSince: number | null = null;
+  constructor(initialMs = 0) {
+    this.accumulated = initialMs;
+  }
+  start() {
+    if (this.runningSince == null) this.runningSince = performance.now();
+  }
+  stop() {
+    if (this.runningSince != null) {
+      this.accumulated += performance.now() - this.runningSince;
+      this.runningSince = null;
+    }
+  }
+  now(): number {
+    return Math.round(this.accumulated + (this.runningSince != null ? performance.now() - this.runningSince : 0));
+  }
+}
+
+interface SessionStore {
+  screen: Screen;
+  packs: ChampionPack[];
+  ctx: EngineContext | null;
+  state: GameState | null;
+  commands: TimedCommand[];
+  clock: SessionClock;
+  restoredNotice: boolean;
+  /** Set when results come from a finished session (kept for retry). */
+  lastScenario: ScenarioConfig | null;
+
+  go: (s: Screen) => void;
+  reloadPacks: () => void;
+  packsReady: boolean;
+  /** Load packs from public/packs (once, at startup). */
+  initPacks: () => Promise<void>;
+  /** performance.now() timestamp at which the pre-start countdown ends; null when none is running. */
+  countdownEnd: number | null;
+  /** Image preload progress for the pack in use (shop art must be ready before rolling). */
+  images: { packId: string | null; done: number; total: number };
+  preloadPack: (packId: string) => Promise<void>;
+  startSession: (scenario: ScenarioConfig, opts?: { countdownMs?: number }) => void;
+  /** Ends the countdown (or skips it) and starts the session clock. */
+  beginRun: () => void;
+  dispatch: (cmd: GameCommand) => EngineResult;
+  elapsedNow: () => number;
+  tryRestore: () => void;
+  dismissRestoreNotice: () => void;
+  leaveToHome: () => void;
+}
+
+export function buildContext(scenario: ScenarioConfig, packs: ChampionPack[]): EngineContext {
+  const base = RULESETS[scenario.rulesetId] ?? STANDARD_RULESET;
+  const pack = packs.find((p) => p.id === scenario.packId) ?? packs[0];
+  // Per-season overrides from the pack; the version string changes too, so old replays
+  // recorded with different numbers are detected as incompatible.
+  const o = pack.rulesetOverrides;
+  // Per-level tables merge level by level, so a pack may override only some levels.
+  const ruleset = o
+    ? {
+        ...base,
+        ...o,
+        shopOdds: { ...base.shopOdds, ...o.shopOdds },
+        poolSizeByCost: { ...base.poolSizeByCost, ...o.poolSizeByCost },
+        xpToNext: { ...base.xpToNext, ...o.xpToNext },
+        boardCapacityByLevel: { ...base.boardCapacityByLevel, ...o.boardCapacityByLevel },
+        version: `${base.version}+${pack.id}@${pack.version}`,
+      }
+    : base;
+  return { ruleset, scenario, champions: new Map(pack.champions.map((c) => [c.id, c])) };
+}
+
+function newSessionId(): string {
+  return `s-${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
+}
+
+let persistTimer: number | undefined;
+let bundledCache: ChampionPack[] = [];
+
+/** Preferred bundled pack first (it becomes the default), then other bundled packs, then built-in/imported. */
+function mergePacks(bundled: ChampionPack[], local: ChampionPack[]): ChampionPack[] {
+  const ids = new Set(bundled.map((p) => p.id));
+  const ordered = [...bundled].sort((a, b) => Number(b.id === PREFERRED_PACK_ID) - Number(a.id === PREFERRED_PACK_ID));
+  return [...ordered, ...local.filter((p) => !ids.has(p.id))];
+}
+
+/** Scouting phase before the roll clock starts: opponents are visible, the shop is not. */
+export const START_COUNTDOWN_MS = 10000;
+
+export const useSession = create<SessionStore>((set, get) => {
+  const persist = () => {
+    const { ctx, state, commands, clock } = get();
+    if (!ctx || !state) return;
+    if (state.status === "RUNNING" || state.status === "PAUSED") {
+      storage.saveActive({
+        sessionId: state.sessionId,
+        scenario: ctx.scenario,
+        rulesetVersion: ctx.ruleset.version,
+        commands,
+        clockMs: clock.now(),
+      });
+    } else {
+      storage.clearActive();
+    }
+  };
+
+  const onFinished = (ctx: EngineContext, s: GameState) => {
+    storage.clearActive();
+    if (s.status !== "COMPLETED") return;
+    const r = buildReport(ctx, s);
+    storage.pushHistory({
+      sessionId: s.sessionId,
+      finishedAt: Date.now(),
+      packId: ctx.scenario.packId,
+      targets: ctx.scenario.targetChampionIds,
+      objectiveCompleted: r.outcome.objectiveCompleted,
+      rolls: r.outcome.totalRolls,
+      missed: r.opportunities.missed,
+      purchased: r.opportunities.purchased,
+      goldSpent: r.outcome.goldSpent,
+      durationMs: r.outcome.sessionDurationMs,
+    });
+  };
+
+  return {
+    screen: "home",
+    packs: storage.loadPacks(),
+    ctx: null,
+    state: null,
+    commands: [],
+    clock: new SessionClock(),
+    restoredNotice: false,
+    countdownEnd: null,
+    images: { packId: null, done: 0, total: 0 },
+    preloadPack: (packId) => {
+      const pack = get().packs.find((p) => p.id === packId);
+      if (!pack) return Promise.resolve();
+      const urls = [
+        ...pack.champions.flatMap((c) => [c.splashUrl, c.portraitUrl]),
+        ...Object.values(pack.traitIcons ?? {}),
+      ];
+      return preloadImages(urls, (done, total) => {
+        // Ignore progress from an older pack if the user switched in between.
+        if (get().images.packId === packId || done === 0) set({ images: { packId, done, total } });
+      });
+    },
+    lastScenario: storage.loadLastScenario(),
+
+    go: (screen) => set({ screen }),
+    packsReady: false,
+    reloadPacks: () => set({ packs: mergePacks(bundledCache, storage.loadPacks()) }),
+    initPacks: async () => {
+      bundledCache = await loadBundledPacks();
+      set({ packs: mergePacks(bundledCache, storage.loadPacks()), packsReady: true });
+      // Warm the image cache for the default pack while the user is still on the home screen.
+      const first = get().lastScenario?.packId ?? get().packs[0]?.id;
+      if (first) void get().preloadPack(first);
+    },
+
+    startSession: (scenario, opts) => {
+      const ctx = buildContext(scenario, get().packs);
+      const clock = new SessionClock();
+      const state = createInitialState(ctx, newSessionId());
+      const countdownMs = opts?.countdownMs ?? START_COUNTDOWN_MS;
+      storage.saveLastScenario(scenario);
+      void get().preloadPack(scenario.packId);
+      set({ ctx, state, commands: [], clock, screen: "game", lastScenario: scenario, restoredNotice: false, countdownEnd: null });
+      // The session stays READY (no shop, clock stopped) until the countdown finishes.
+      if (countdownMs > 0) set({ countdownEnd: performance.now() + countdownMs });
+      else get().dispatch({ type: "START" });
+    },
+
+    beginRun: () => {
+      if (get().state?.status !== "READY") return;
+      set({ countdownEnd: null });
+      get().dispatch({ type: "START" });
+    },
+
+    elapsedNow: () => get().clock.now(),
+
+    dispatch: (cmd) => {
+      const { ctx, state, clock } = get();
+      if (!ctx || !state) return { ok: false, reason: "SESSION_NOT_RUNNING" };
+      const tc: TimedCommand = { cmd, elapsedMs: clock.now(), at: Date.now() };
+      const { state: next, result } = applyCommand(ctx, state, tc);
+      if (next === state) return result; // rejected with no state change: not recorded
+      const commands = [...get().commands, tc];
+      if (next.status === "RUNNING") clock.start();
+      else clock.stop();
+      set({ state: next, commands });
+      if (next.status === "COMPLETED" || next.status === "ABORTED") {
+        onFinished(ctx, next);
+        set({ screen: next.status === "COMPLETED" ? "results" : "home" });
+      } else {
+        window.clearTimeout(persistTimer);
+        persistTimer = window.setTimeout(persist, 50);
+      }
+      return result;
+    },
+
+    tryRestore: () => {
+      const rec = storage.loadActive();
+      if (!rec) return;
+      const ctx = buildContext(rec.scenario, get().packs);
+      if (ctx.ruleset.version !== rec.rulesetVersion) {
+        storage.clearActive();
+        return;
+      }
+      const state = replay(ctx, rec.sessionId, rec.commands);
+      if (state.status !== "RUNNING" && state.status !== "PAUSED") {
+        storage.clearActive();
+        return;
+      }
+      const lastCmdMs = rec.commands.at(-1)?.elapsedMs ?? 0;
+      const clock = new SessionClock(Math.max(rec.clockMs, lastCmdMs));
+      if (state.status === "RUNNING") clock.start();
+      void get().preloadPack(rec.scenario.packId);
+      set({ ctx, state, commands: rec.commands, clock, screen: "game", restoredNotice: true, lastScenario: rec.scenario });
+    },
+
+    dismissRestoreNotice: () => set({ restoredNotice: false }),
+
+    leaveToHome: () => {
+      storage.clearActive();
+      set({ screen: "home", ctx: null, state: null, commands: [], countdownEnd: null });
+    },
+  };
+});
+
+// Persist the clock periodically so a reload resumes close to where it was.
+if (typeof window !== "undefined") {
+  window.setInterval(() => {
+    const { ctx, state, commands, clock } = useSession.getState();
+    if (ctx && state && state.status === "RUNNING") {
+      storage.saveActive({
+        sessionId: state.sessionId,
+        scenario: ctx.scenario,
+        rulesetVersion: ctx.ruleset.version,
+        commands,
+        clockMs: clock.now(),
+      });
+    }
+  }, 1000);
+}

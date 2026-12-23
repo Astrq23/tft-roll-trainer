@@ -1,0 +1,713 @@
+{
+  "format": "roll-trainer-pack",
+  "formatVersion": 2,
+  "id": "original-s1",
+  "name": "Roll Trainer — Original Roster (S1)",
+  "version": "1.0.0",
+  "traits": [
+    {
+      "name": "Ironroot",
+      "color": "#7a9a4a",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Tidecaller",
+      "color": "#3aa6c9",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Emberborn",
+      "color": "#e0663a",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Duskveil",
+      "color": "#8f6bd1",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Skyforged",
+      "color": "#d9b84a",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Voidtouched",
+      "color": "#c04a9e",
+      "breakpoints": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "name": "Vanguard",
+      "color": "#8b98a8",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Duelist",
+      "color": "#d65a5a",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Arcanist",
+      "color": "#5a7de0",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Marksman",
+      "color": "#5ac08a",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Warden",
+      "color": "#b0905a",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Shade",
+      "color": "#6a6a8a",
+      "breakpoints": [
+        2,
+        4,
+        6
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "id": "brannik",
+      "name": "Brannik",
+      "cost": 1,
+      "traits": [
+        "Ironroot",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "sela",
+      "name": "Sela",
+      "cost": 1,
+      "traits": [
+        "Tidecaller",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "tovric",
+      "name": "Tovric",
+      "cost": 1,
+      "traits": [
+        "Emberborn",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "mirelle",
+      "name": "Mirelle",
+      "cost": 1,
+      "traits": [
+        "Duskveil",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "okko",
+      "name": "Okko",
+      "cost": 1,
+      "traits": [
+        "Skyforged",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "garran",
+      "name": "Garran",
+      "cost": 1,
+      "traits": [
+        "Ironroot",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "pell",
+      "name": "Pell",
+      "cost": 1,
+      "traits": [
+        "Voidtouched",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "ivra",
+      "name": "Ivra",
+      "cost": 1,
+      "traits": [
+        "Tidecaller",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "dask",
+      "name": "Dask",
+      "cost": 1,
+      "traits": [
+        "Emberborn",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "lumo",
+      "name": "Lumo",
+      "cost": 1,
+      "traits": [
+        "Skyforged",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "hesk",
+      "name": "Hesk",
+      "cost": 1,
+      "traits": [
+        "Duskveil",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "corra",
+      "name": "Corra",
+      "cost": 1,
+      "traits": [
+        "Voidtouched",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "fenwick",
+      "name": "Fenwick",
+      "cost": 2,
+      "traits": [
+        "Ironroot",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "ashtorn",
+      "name": "Ashtorn",
+      "cost": 2,
+      "traits": [
+        "Emberborn",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "velk",
+      "name": "Velk",
+      "cost": 2,
+      "traits": [
+        "Voidtouched",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "cost": 2,
+      "traits": [
+        "Skyforged",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "rhosyn",
+      "name": "Rhosyn",
+      "cost": 2,
+      "traits": [
+        "Duskveil",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "marrow",
+      "name": "Marrow",
+      "cost": 2,
+      "traits": [
+        "Voidtouched",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "tiber",
+      "name": "Tiber",
+      "cost": 2,
+      "traits": [
+        "Tidecaller",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "nysa",
+      "name": "Nysa",
+      "cost": 2,
+      "traits": [
+        "Duskveil",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "kaeldun",
+      "name": "Kaeldun",
+      "cost": 2,
+      "traits": [
+        "Ironroot",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "odrin",
+      "name": "Odrin",
+      "cost": 2,
+      "traits": [
+        "Skyforged",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "saffi",
+      "name": "Saffi",
+      "cost": 2,
+      "traits": [
+        "Emberborn",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "grell",
+      "name": "Grell",
+      "cost": 2,
+      "traits": [
+        "Tidecaller",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "morwen",
+      "name": "Morwen",
+      "cost": 3,
+      "traits": [
+        "Duskveil",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "isolde",
+      "name": "Isolde",
+      "cost": 3,
+      "traits": [
+        "Tidecaller",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "taren",
+      "name": "Taren",
+      "cost": 3,
+      "traits": [
+        "Ironroot",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "cassik",
+      "name": "Cassik",
+      "cost": 3,
+      "traits": [
+        "Voidtouched",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "bryndle",
+      "name": "Bryndle",
+      "cost": 3,
+      "traits": [
+        "Skyforged",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "orla",
+      "name": "Orla",
+      "cost": 3,
+      "traits": [
+        "Emberborn",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "zephyrine",
+      "name": "Zephyrine",
+      "cost": 3,
+      "traits": [
+        "Skyforged",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "mott",
+      "name": "Mott",
+      "cost": 3,
+      "traits": [
+        "Ironroot",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "ilvane",
+      "name": "Ilvane",
+      "cost": 3,
+      "traits": [
+        "Duskveil",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "rookan",
+      "name": "Rookan",
+      "cost": 3,
+      "traits": [
+        "Emberborn",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "severin",
+      "name": "Severin",
+      "cost": 3,
+      "traits": [
+        "Voidtouched",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "junosark",
+      "name": "Junosark",
+      "cost": 3,
+      "traits": [
+        "Tidecaller",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "aurelith",
+      "name": "Aurelith",
+      "cost": 4,
+      "traits": [
+        "Skyforged",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "cost": 4,
+      "traits": [
+        "Duskveil",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "vossa",
+      "name": "Vossa",
+      "cost": 4,
+      "traits": [
+        "Voidtouched",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "thane-ardent",
+      "name": "Thane Ardent",
+      "cost": 4,
+      "traits": [
+        "Emberborn",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "nimsol",
+      "name": "Nimsol",
+      "cost": 4,
+      "traits": [
+        "Tidecaller",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "grimward",
+      "name": "Grimward",
+      "cost": 4,
+      "traits": [
+        "Ironroot",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "lirael",
+      "name": "Lirael",
+      "cost": 4,
+      "traits": [
+        "Duskveil",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "castellan",
+      "name": "Castellan",
+      "cost": 4,
+      "traits": [
+        "Ironroot",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "oberra",
+      "name": "Oberra",
+      "cost": 4,
+      "traits": [
+        "Tidecaller",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "sivren",
+      "name": "Sivren",
+      "cost": 4,
+      "traits": [
+        "Emberborn",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "solenne",
+      "name": "Solenne",
+      "cost": 5,
+      "traits": [
+        "Skyforged",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "myrrhak",
+      "name": "Myrrhak",
+      "cost": 5,
+      "traits": [
+        "Voidtouched",
+        "Vanguard"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "valdis",
+      "name": "Valdis",
+      "cost": 5,
+      "traits": [
+        "Ironroot",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "eidra",
+      "name": "Eidra",
+      "cost": 5,
+      "traits": [
+        "Tidecaller",
+        "Shade"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "corvane",
+      "name": "Corvane",
+      "cost": 5,
+      "traits": [
+        "Duskveil",
+        "Arcanist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "ysolde",
+      "name": "Ysolde",
+      "cost": 5,
+      "traits": [
+        "Emberborn",
+        "Marksman"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "atheron",
+      "name": "Atheron",
+      "cost": 5,
+      "traits": [
+        "Skyforged",
+        "Duelist"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    },
+    {
+      "id": "halvard",
+      "name": "Halvard",
+      "cost": 5,
+      "traits": [
+        "Voidtouched",
+        "Warden"
+      ],
+      "setId": "rt-s1",
+      "isEnabled": true
+    }
+  ]
+}
