@@ -667,3 +667,10 @@ details.sec[open] > summary::before { content: "▾ "; }
   .panel-head { flex-wrap: wrap; gap: 4px 10px; padding: 12px; }
   .res-grid2, .timeline-wrap { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Home: About / FAQ */
+.about-body { padding: 4px 16px 14px; line-height: 1.55; }
+.about-body p { margin: 10px 0; }
+.about-body details { border-top: 1px solid #1c232b; padding: 9px 0; }
+.about-body summary { cursor: pointer; font-weight: 600; }
+.about-body details p { margin: 6px 0 2px; color: #c3cbd3; }
