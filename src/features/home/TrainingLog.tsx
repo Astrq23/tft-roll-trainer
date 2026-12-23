@@ -113,7 +113,7 @@ export function TrainingLog({ history, champ, canOpen, onOpen, onStart }: Props)
               const openable = canOpen(h);
               const sc = h.replay?.scenario;
               const lead = champ(h.packId, h.targets[0]);
-              const art = lead?.splashUrl ?? lead?.portraitUrl;
+              const art = lead?.splashLargeUrl ?? lead?.splashUrl ?? lead?.portraitUrl;
               return (
                 <li key={h.sessionId}>
                   <button

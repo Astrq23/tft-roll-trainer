@@ -21,7 +21,8 @@ function load(url: string): Promise<void> {
   return p;
 }
 
-export function preloadImages(urls: Iterable<string | undefined>, onProgress?: (done: number, total: number) => void): Promise<void> {
+/** Loads in the given order (8 at a time), so put the most needed images first. */
+export function preloadImages(urls: Iterable<string | undefined>, onProgress?: (done: number, total: number, url?: string) => void): Promise<void> {
   const list = [...new Set([...urls].filter((u): u is string => !!u))];
   let done = 0;
   onProgress?.(0, list.length);
@@ -30,7 +31,7 @@ export function preloadImages(urls: Iterable<string | undefined>, onProgress?: (
   const worker = async () => {
     for (let u = queue.shift(); u; u = queue.shift()) {
       await load(u);
-      onProgress?.(++done, list.length);
+      onProgress?.(++done, list.length, u);
     }
   };
   return Promise.all(Array.from({ length: Math.min(8, list.length) }, worker)).then(() => undefined);

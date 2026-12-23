@@ -3,6 +3,7 @@ import { RULESETS, STANDARD_RULESET } from "../../../data/rulesets/standard";
 import { buildReport } from "../../../domain/analytics/metrics";
 import { applyCommand, createInitialState, replay } from "../../../domain/game/engine";
 import type {
+  ChampionDef,
   ChampionPack,
   EngineContext,
   EngineResult,
@@ -57,8 +58,10 @@ interface SessionStore {
   /** performance.now() timestamp at which the pre-start countdown ends; null when none is running. */
   countdownEnd: number | null;
   /** Image preload progress for the pack in use (shop art must be ready before rolling). */
-  images: { packId: string | null; done: number; total: number };
-  preloadPack: (packId: string) => Promise<void>;
+  /** `ready`: the images the first shops need are loaded (the rest keep loading in the background). */
+  images: { packId: string | null; done: number; total: number; ready: boolean };
+  /** Warms the image cache for a pack; with a scenario, its most likely shop art comes first. */
+  preloadPack: (packId: string, scenario?: ScenarioConfig | null) => Promise<void>;
   startSession: (scenario: ScenarioConfig, opts?: { countdownMs?: number }) => void;
   /** Ends the countdown (or skips it) and starts the session clock. */
   beginRun: () => void;
@@ -115,6 +118,10 @@ function mergePacks(bundled: ChampionPack[], local: ChampionPack[]): ChampionPac
   return [...ordered, ...local.filter((p) => !ids.has(p.id))];
 }
 
+let preloadGen = 0;
+/** Shop odds (%) at which a cost tier's art must be loaded before the roll clock starts. */
+const ESSENTIAL_ODDS = 10;
+
 /** Scouting phase before the roll clock starts: opponents are visible, the shop is not. */
 export const START_COUNTDOWN_MS = 10000;
 
@@ -164,17 +171,29 @@ export const useSession = create<SessionStore>((set, get) => {
     restoredNotice: false,
     resultsFrom: null,
     countdownEnd: null,
-    images: { packId: null, done: 0, total: 0 },
-    preloadPack: (packId) => {
+    images: { packId: null, done: 0, total: 0, ready: false },
+    preloadPack: (packId, scenario) => {
       const pack = get().packs.find((p) => p.id === packId);
       if (!pack) return Promise.resolve();
-      const urls = [
-        ...pack.champions.flatMap((c) => [c.splashUrl, c.portraitUrl]),
-        ...Object.values(pack.traitIcons ?? {}),
-      ];
-      return preloadImages(urls, (done, total) => {
-        // Ignore progress from an older pack if the user switched in between.
-        if (get().images.packId === packId || done === 0) set({ images: { packId, done, total } });
+      const gen = ++preloadGen;
+      // Most likely shop cards first: the targets, then costs by their odds at the starting level.
+      // Only costs with real odds (and the targets) hold back the start; the rest load meanwhile.
+      const sc = scenario?.packId === packId ? scenario : null;
+      const odds = sc ? buildContext(sc, get().packs).ruleset.shopOdds[sc.startingLevel] : undefined;
+      const targets = new Set(sc?.targetChampionIds ?? []);
+      const rank = (c: ChampionDef) => (targets.has(c.id) ? 1000 : (odds?.[c.cost - 1] ?? 0));
+      const champs = [...pack.champions].sort((a, b) => rank(b) - rank(a));
+      const icons = Object.values(pack.traitIcons ?? {});
+      const art = (c: ChampionDef) => [c.splashUrl, c.portraitUrl];
+      const essential = new Set(
+        [...icons, ...champs.filter((c) => !odds || rank(c) >= ESSENTIAL_ODDS).flatMap(art)].filter((u): u is string => !!u),
+      );
+      let essentialDone = 0;
+      return preloadImages([...icons, ...champs.flatMap(art)], (done, total, url) => {
+        // Ignore progress from an older call (another pack or scenario picked in between).
+        if (gen !== preloadGen) return;
+        if (url && essential.has(url)) essentialDone++;
+        set({ images: { packId, done, total, ready: essentialDone >= essential.size || done >= total } });
       });
     },
     lastScenario: storage.loadLastScenario(),
@@ -187,7 +206,7 @@ export const useSession = create<SessionStore>((set, get) => {
       set({ packs: mergePacks(bundledCache, storage.loadPacks()), packsReady: true });
       // Warm the image cache for the default pack while the user is still on the home screen.
       const first = get().lastScenario?.packId ?? get().packs[0]?.id;
-      if (first) void get().preloadPack(first);
+      if (first) void get().preloadPack(first, get().lastScenario);
     },
 
     startSession: (scenario, opts) => {
@@ -196,7 +215,7 @@ export const useSession = create<SessionStore>((set, get) => {
       const state = createInitialState(ctx, newSessionId());
       const countdownMs = opts?.countdownMs ?? START_COUNTDOWN_MS;
       storage.saveLastScenario(scenario);
-      void get().preloadPack(scenario.packId);
+      void get().preloadPack(scenario.packId, scenario);
       set({ ctx, state, commands: [], clock, screen: "game", lastScenario: scenario, restoredNotice: false, countdownEnd: null, resultsFrom: null });
       // The session stays READY (no shop, clock stopped) until the countdown finishes.
       if (countdownMs > 0) set({ countdownEnd: performance.now() + countdownMs });
@@ -247,7 +266,7 @@ export const useSession = create<SessionStore>((set, get) => {
       const lastCmdMs = rec.commands.at(-1)?.elapsedMs ?? 0;
       const clock = new SessionClock(Math.max(rec.clockMs, lastCmdMs));
       if (state.status === "RUNNING") clock.start();
-      void get().preloadPack(rec.scenario.packId);
+      void get().preloadPack(rec.scenario.packId, rec.scenario);
       set({ ctx, state, commands: rec.commands, clock, screen: "game", restoredNotice: true, lastScenario: rec.scenario });
     },
 

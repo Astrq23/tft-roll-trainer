@@ -4,3 +4,6 @@ dist
 *.log
 .env*
 *.tsbuildinfo
+
+# Large local asset archives (not for the repo)
+*.tgz

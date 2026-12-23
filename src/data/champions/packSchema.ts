@@ -27,6 +27,7 @@ const championSchema = z.object({
   traits: z.array(z.string().min(1).max(40)).max(6).default([]),
   portraitUrl: url.optional(),
   splashUrl: url.optional(),
+  splashLargeUrl: url.optional(),
   setId: z.string().max(64).default("custom"),
   isEnabled: z.boolean().default(true),
 });

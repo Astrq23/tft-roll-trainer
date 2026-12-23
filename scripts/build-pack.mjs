@@ -79,10 +79,12 @@ try {
   console.warn("sharp not installed: images are copied as-is (run `npm i -D sharp` to convert them to WebP).");
 }
 const conversions = [];
+const written = new Set();
 const WEBP_SETTINGS = "webp-q82-aq90";
 
-/** Resolve a CSV image reference: URL → kept; local file → copied into the output folder. */
-function asset(ref, where) {
+/** Resolve a CSV image reference: URL → kept; local file → copied into the output folder.
+ * `opts.width` re-encodes a smaller copy (never enlarged), e.g. the shop-card size of a splash. */
+function asset(ref, where, opts = {}) {
   if (!ref) return undefined;
   if (/^https?:\/\//.test(ref)) return ref;
   if (ref.includes("..")) {
@@ -101,14 +103,20 @@ function asset(ref, where) {
   let name = ref.replace(/[\\/]+/g, "__").replace(/[^a-z0-9._-]+/gi, "_");
   // Content hash in the file name: browsers/CDN can cache images forever, and a changed image
   // gets a new URL automatically.
-  const hash = createHash("sha1").update(readFileSync(src)).update(WEBP_SETTINGS).digest("hex").slice(0, 8);
-  name = name.replace(/(\.[a-z0-9]+)$/i, `.${hash}$1`);
+  const tag = opts.width ? `w${opts.width}` : "";
+  const settings = opts.width ? `webp-w${opts.width}-q${opts.quality ?? 82}` : WEBP_SETTINGS;
+  const hash = createHash("sha1").update(readFileSync(src)).update(settings).digest("hex").slice(0, 8);
+  name = name.replace(/(\.[a-z0-9]+)$/i, `${tag ? "." + tag : ""}.${hash}$1`);
   mkdirSync(join(outDir, "img"), { recursive: true });
   // Raster images are re-encoded to WebP (much smaller → faster shop refreshes). Needs `sharp`.
-  if (sharp && /\.(png|jpe?g)$/i.test(name)) {
-    name = name.replace(/\.(png|jpe?g)$/i, ".webp");
-    const dest = join(outDir, "img", name);
-    conversions.push(sharp(src).webp({ quality: 82, alphaQuality: 90, effort: 5 }).toFile(dest));
+  if (sharp && (/\.(png|jpe?g)$/i.test(name) || (opts.width && /\.webp$/i.test(name)))) {
+    name = name.replace(/\.(png|jpe?g|webp)$/i, ".webp");
+    if (!written.has(name)) {
+      written.add(name);
+      let img = sharp(src);
+      if (opts.width) img = img.resize({ width: opts.width, withoutEnlargement: true });
+      conversions.push(img.webp({ quality: opts.quality ?? 82, alphaQuality: 90, effort: 5 }).toFile(join(outDir, "img", name)));
+    }
   } else {
     copyFileSync(src, join(outDir, "img", name));
   }
@@ -153,7 +161,9 @@ const champions = existsSync(champsCsv)
         cost,
         traits: ts,
         ...(r.portrait ? { portraitUrl: asset(r.portrait, where) } : {}),
-        ...(r.splash ? { splashUrl: asset(r.splash, where) } : {}),
+        // Shop cards are small: they get a 512px copy (preloaded for every champion). The full-size
+        // art is only used for the few large cards on the home screen, loaded on demand.
+        ...(r.splash ? { splashUrl: asset(r.splash, where, { width: 512, quality: 80 }), splashLargeUrl: asset(r.splash, where) } : {}),
         setId: meta.setId ?? id,
         isEnabled: r.enabled ? !/^(0|false|no)$/i.test(r.enabled) : true,
       };
@@ -181,7 +191,7 @@ const pack = {
 await Promise.all(conversions);
 // Drop images from earlier builds that this pack no longer references (e.g. old PNGs after WebP).
 const used = new Set(
-  [...champions.flatMap((c) => [c.portraitUrl, c.splashUrl]), ...(traits ?? []).map((t) => t.iconUrl)]
+  [...champions.flatMap((c) => [c.portraitUrl, c.splashUrl, c.splashLargeUrl]), ...(traits ?? []).map((t) => t.iconUrl)]
     .filter((u) => u && u.startsWith(`${publicBase}/img/`))
     .map((u) => u.slice(`${publicBase}/img/`.length)),
 );

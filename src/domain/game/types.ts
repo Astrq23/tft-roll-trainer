@@ -8,6 +8,8 @@ export interface ChampionDef {
   portraitUrl?: string;
   /** Optional wide art for shop cards (falls back to portraitUrl). */
   splashUrl?: string;
+  /** Optional higher-resolution splash for large cards; loaded on demand, never preloaded. */
+  splashLargeUrl?: string;
   setId: string;
   isEnabled: boolean;
 }

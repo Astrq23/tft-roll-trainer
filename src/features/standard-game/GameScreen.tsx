@@ -752,9 +752,9 @@ function ScoutPhase({ targets }: { targets: string[] }) {
     let raf = 0;
     const tick = () => {
       const ms = end - performance.now();
-      // When time is up, still wait for shop art (at most 20 s) so rolls never stall on images.
-      const { done, total } = useSession.getState().images;
-      const ready = total === 0 || done >= total || ms < -20000;
+      // When time is up, still wait for the likely shop art (at most 20 s) so rolls never stall on images.
+      const { ready: artReady, done, total } = useSession.getState().images;
+      const ready = artReady || total === 0 || done >= total || ms < -20000;
       if (ms <= 0 && ready) return beginRun();
       setLeft(ms);
       raf = requestAnimationFrame(tick);
@@ -768,7 +768,7 @@ function ScoutPhase({ targets }: { targets: string[] }) {
   useEffect(() => {
     if (end != null && !waiting && sec <= 3) sound.play("countdown");
   }, [sec, end, waiting]);
-  const loading = images.total > 0 && images.done < images.total;
+  const loading = images.total > 0 && !images.ready;
 
   if (end == null) return null;
   const total = START_COUNTDOWN_MS / 1000;
