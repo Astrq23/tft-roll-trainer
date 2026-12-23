@@ -43,13 +43,13 @@ export function GameScreen() {
   const [viewing, setViewing] = useState<string | null>(null);
   const viewingRef = useRef(viewing);
   viewingRef.current = viewing;
-  // When the scouting phase ends and the roll clock starts, jump back to your own board.
+  // Other players' boards can only be viewed during the scouting phase; when it ends,
+  // jump back to your own board and keep it locked there.
   const status = useSession((s) => s.state?.status);
-  const wasReady = useRef(false);
+  const scouting = status === "READY";
   useEffect(() => {
-    if (status === "RUNNING" && wasReady.current) setViewing(null);
-    wasReady.current = status === "READY";
-  }, [status]);
+    if (!scouting) setViewing(null);
+  }, [scouting]);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [showLog, setShowLog] = useState(false);
   const [showOdds, setShowOdds] = useState(false);
@@ -151,9 +151,9 @@ export function GameScreen() {
         return;
       }
       if (k === "1" && !e.repeat) {
-        // Cycle through the players' arenas in scoreboard order.
+        // Cycle through the players' arenas in scoreboard order (scouting phase only).
         const s2 = useSession.getState();
-        if (s2.ctx && s2.state && s2.state.opponents.length) {
+        if (s2.ctx && s2.state && s2.state.opponents.length && s2.state.status === "READY") {
           const ids = playerRows(s2.ctx, s2.state).map((r) => r.id);
           const cur = ids.indexOf(viewingRef.current ?? "you");
           const next = ids[(cur + 1) % ids.length];
@@ -647,6 +647,7 @@ export function GameScreen() {
         state={state}
         bottom={view.dockH + 18}
         viewing={viewing}
+        locked={!scouting}
         onView={(id) => {
           setViewing(id);
           setHovered(null);
