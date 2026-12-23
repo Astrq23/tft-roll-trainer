@@ -103,7 +103,7 @@ function LatencyChart({ points }: { points: { rollId: number; ms: number }[] }) 
   }, []);
   const H = 200;
   if (points.length === 0) return <p className="hint">No rolls measured.</p>;
-  const pad = { l: 40, r: 8, t: 10, b: 22 };
+  const pad = { l: 40, r: 64, t: 14, b: 22 };
   const max = Math.max(...points.map((p) => p.ms), 1);
   const unit = max > 4000 ? 2000 : max > 1000 ? 1000 : 250;
   const niceMax = Math.ceil(max / unit) * unit;
@@ -142,8 +142,11 @@ function LatencyChart({ points }: { points: { rollId: number; ms: number }[] }) 
           );
         })}
         <line x1={pad.l} x2={W - pad.r} y1={y(med)} y2={y(med)} className="median" />
-        <text x={W - pad.r} y={y(med) - 5} textAnchor="end" className="axis strong">
-          median {fmtMs(med)}
+        <text x={W - pad.r + 6} y={y(med) - 3} className="axis">
+          median
+        </text>
+        <text x={W - pad.r + 6} y={y(med) + 11} className="axis strong">
+          {fmtMs(med)}
         </text>
         <text x={pad.l} y={H - 5} className="axis">
           #1
@@ -184,6 +187,7 @@ export function ResultsScreen() {
   const def = (id?: string) => (id ? ctx.champions.get(id) : undefined);
   const name = (id?: string) => (id ? def(id)?.name ?? id : "");
   const o = report.outcome;
+  const unlimitedGold = ctx.scenario.unlimitedGold === true;
   const op = report.opportunities;
   const t = report.timing;
   const timeline = state.events.filter((e) => filters.has(e.type));
@@ -255,7 +259,7 @@ export function ResultsScreen() {
             <span className={`badge ${o.objectiveCompleted ? "ok" : "fail"}`}>{o.objectiveCompleted ? "Objective met" : "Not met"}</span>
             <h2>{o.objectiveCompleted ? "Objective complete" : `${o.targetCopiesRemaining} target copies short`}</h2>
             <p>
-              {REASON_LABEL[o.completionReason ?? ""] ?? "Ended"} · {fmtMs(o.sessionDurationMs)} · {o.goldRemaining} gold left
+              {REASON_LABEL[o.completionReason ?? ""] ?? "Ended"} · {fmtMs(o.sessionDurationMs)} · {unlimitedGold ? `${o.goldSpent} gold spent` : `${o.goldRemaining} gold left`}
             </p>
           </div>
           <div className="verdict-targets">
@@ -318,7 +322,7 @@ export function ResultsScreen() {
             <div className="card-head">
               <h3>Gold spent</h3>
               <span className="hint">
-                {o.goldSpent} gold · {o.goldRemaining} left
+                {unlimitedGold ? `${o.goldSpent} gold · unlimited` : `${o.goldSpent} gold · ${o.goldRemaining} left`}
               </span>
             </div>
             <StackedBar
