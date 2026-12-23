@@ -26,12 +26,15 @@ export function Scoreboard({
   state,
   bottom,
   viewing,
+  locked,
   onView,
 }: {
   ctx: EngineContext;
   state: GameState;
   bottom: number;
   viewing: string | null;
+  /** After the scouting phase the board can't be switched. */
+  locked: boolean;
   onView: (id: string | null) => void;
 }) {
   if (!state.opponents.length) return null;
@@ -40,7 +43,7 @@ export function Scoreboard({
 
   return (
     <>
-      <aside className="scoreboard" style={{ bottom }} aria-label="Players" onClick={(e) => e.stopPropagation()}>
+      <aside className={`scoreboard ${locked ? "locked" : ""}`} style={{ bottom }} aria-label="Players" onClick={(e) => e.stopPropagation()}>
         <ol>
           {rows.map((r, i) => {
             const def = ctx.champions.get(r.avatarId);
@@ -49,8 +52,15 @@ export function Scoreboard({
                 <button
                   type="button"
                   aria-pressed={current === r.id}
+                  disabled={locked}
                   onClick={() => onView(r.isYou ? null : r.id)}
-                  title={r.isYou ? "Your board (Esc)" : `${r.name} · Lv ${r.op!.level}${r.rolling ? " · rolling" : ""} — view their board (1 = next player)`}
+                  title={
+                    locked
+                      ? `${r.isYou ? "You" : r.name} · scouting is over`
+                      : r.isYou
+                        ? "Your board (Esc)"
+                        : `${r.name} · Lv ${r.op!.level}${r.rolling ? " · rolling" : ""} — view their board (1 = next player)`
+                  }
                 >
                   <span className="sb-rank">{i + 1}</span>
                   {!r.isYou && <span className="sb-name">{r.name}</span>}
