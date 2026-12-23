@@ -39,6 +39,7 @@ export function defaultScenario(packId: string, firstTarget: string): ScenarioCo
     buyXpEnabled: true,
     pauseEnabled: true,
     endOnObjective: true,
+    unlimitedGold: true,
     rulesetId: STANDARD_RULESET.id,
     packId,
     seed: generateSeed(),
@@ -90,7 +91,8 @@ export function SetupScreen() {
       lastScenario && packs.some((p) => p.id === lastScenario.packId) && !(preferred && lastScenario.packId === "default")
         ? lastScenario
         : null;
-    return base ? { ...base, seed: generateSeed() } : defaultScenario(packs[0].id, packs[0].champions[24]?.id ?? packs[0].champions[0].id);
+    // Scenarios saved before "Unlimited gold" existed get the new default (on).
+    return base ? { ...base, unlimitedGold: base.unlimitedGold ?? true, seed: generateSeed() } : defaultScenario(packs[0].id, packs[0].champions[24]?.id ?? packs[0].champions[0].id);
   });
   const [filter, setFilter] = useState("");
   const [costFilter, setCostFilter] = useState<number | null>(null);
@@ -220,8 +222,8 @@ export function SetupScreen() {
               <Field label="Duration" error={errors.durationMs} suffix="sec">
                 <input type="number" value={Number.isNaN(cfg.durationMs) ? "" : cfg.durationMs / 1000} onChange={(e) => set("durationMs", num(e.target.value) * 1000)} />
               </Field>
-              <Field label="Starting gold" error={errors.startingGold} suffix="gold">
-                <input type="number" value={Number.isNaN(cfg.startingGold) ? "" : cfg.startingGold} onChange={(e) => set("startingGold", num(e.target.value))} />
+              <Field label="Starting gold" error={errors.startingGold} suffix="gold" hint={cfg.unlimitedGold ? "Unlimited gold is on" : undefined}>
+                <input type="number" disabled={cfg.unlimitedGold === true} value={Number.isNaN(cfg.startingGold) ? "" : cfg.startingGold} onChange={(e) => set("startingGold", num(e.target.value))} />
               </Field>
               <Field label="Level" error={errors.startingLevel}>
                 <input type="number" value={Number.isNaN(cfg.startingLevel) ? "" : cfg.startingLevel} onChange={(e) => set("startingLevel", num(e.target.value))} />
@@ -279,6 +281,7 @@ export function SetupScreen() {
           <section className="sec">
             <h2 className="sec-title">Options</h2>
             <div className="switches">
+              <Switch checked={cfg.unlimitedGold === true} onChange={(v) => set("unlimitedGold", v, false)} label="Unlimited gold" />
               <Switch checked={cfg.buyXpEnabled} onChange={(v) => set("buyXpEnabled", v, false)} label="Allow buying XP" />
               <Switch checked={cfg.pauseEnabled} onChange={(v) => set("pauseEnabled", v, false)} label="Allow pausing" />
               <Switch checked={cfg.endOnObjective} onChange={(v) => set("endOnObjective", v, false)} label="End when objective is met" />

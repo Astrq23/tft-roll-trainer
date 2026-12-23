@@ -20,6 +20,7 @@ import {
 } from "./inventory";
 import { buildShop, drawFromPool, initialPool, returnShopToPool, type Rng } from "./shop";
 import { advanceOpponents, initOpponents } from "./opponents";
+import { canAfford, payGold } from "./economy";
 import type {
   EngineContext,
   EngineResult,
@@ -273,7 +274,7 @@ function handle(
   }
 
   if (cmd.type === "ROLL_SHOP") {
-    if (prev.gold < ruleset.rollCost) return fail("INSUFFICIENT_GOLD");
+    if (!canAfford(ctx, prev, ruleset.rollCost)) return fail("INSUFFICIENT_GOLD");
     if (scenario.maxRolls != null && prev.rollCount >= scenario.maxRolls) return fail("MAX_ROLLS_REACHED");
     if (scenario.goldBudget != null && prev.goldSpentRolls + ruleset.rollCost > scenario.goldBudget)
       return fail("GOLD_BUDGET_EXCEEDED");
@@ -284,7 +285,7 @@ function handle(
     if (!slot.championId) return fail("SHOP_SLOT_EMPTY");
     if (slot.purchased) return fail("SHOP_SLOT_ALREADY_PURCHASED");
     const cost = ctx.champions.get(slot.championId)?.cost ?? 0;
-    if (prev.gold < cost) return fail("INSUFFICIENT_GOLD");
+    if (!canAfford(ctx, prev, cost)) return fail("INSUFFICIENT_GOLD");
     if (firstEmptyBench(prev) < 0 && !purchaseWouldMerge(ctx, prev, slot.championId)) return fail("BENCH_FULL");
   }
   if (cmd.type === "SELL_UNIT" && !prev.units[cmd.instanceId]) return fail("UNIT_NOT_FOUND");
@@ -301,7 +302,7 @@ function handle(
   if (cmd.type === "BUY_XP") {
     if (!scenario.buyXpEnabled) return fail("BUY_XP_DISABLED");
     if (prev.level >= ruleset.maxLevel) return fail("MAX_LEVEL");
-    if (prev.gold < ruleset.xpCost) return fail("INSUFFICIENT_GOLD");
+    if (!canAfford(ctx, prev, ruleset.xpCost)) return fail("INSUFFICIENT_GOLD");
   }
   if ((cmd.type === "LOCK_SHOP" || cmd.type === "UNLOCK_SHOP") && !ruleset.lockEnabled) return fail("LOCK_DISABLED");
 
@@ -343,7 +344,7 @@ function handle(
     case "ROLL_SHOP": {
       markShopAction(s, tc);
       const goldBefore = s.gold;
-      s.gold -= ruleset.rollCost;
+      payGold(ctx, s, ruleset.rollCost);
       s.goldSpentRolls += ruleset.rollCost;
       s.rollCount += 1;
       closeOnRefresh(s, tc, goldBefore, s.gold, emit);
@@ -370,7 +371,7 @@ function handle(
         });
       }
 
-      s.gold -= cost;
+      payGold(ctx, s, cost);
       s.goldSpentUnits += cost;
       slot.purchased = true;
       const unit: UnitInstance = { instanceId: `u${s.nextInstance++}`, championId, starLevel: 1 };
@@ -434,7 +435,7 @@ function handle(
     case "BUY_XP": {
       markShopAction(s, tc);
       const goldBefore = s.gold;
-      s.gold -= ruleset.xpCost;
+      payGold(ctx, s, ruleset.xpCost);
       s.goldSpentXp += ruleset.xpCost;
       s.xp += ruleset.xpPerPurchase;
       const levelBefore = s.level;

@@ -232,3 +232,20 @@ describe("game engine", () => {
     expect(h.run({ type: "PAUSE" })).toEqual({ ok: false, reason: "PAUSE_DISABLED" });
   });
 });
+
+describe("unlimited gold", () => {
+  it("never reduces gold but still records spending", () => {
+    const h = new Harness(makeCtx({ unlimitedGold: true, startingGold: 0 }));
+    h.start();
+    for (let i = 0; i < 40; i++) expect(h.run({ type: "ROLL_SHOP" }).ok).toBe(true);
+    expect(h.state.gold).toBe(0);
+    expect(h.state.goldSpentRolls).toBe(40 * h.ctx.ruleset.rollCost);
+    expect(h.run({ type: "BUY_XP" }).ok).toBe(true);
+  });
+
+  it("is off unless set", () => {
+    const h = new Harness(makeCtx({ startingGold: 1 }));
+    h.start();
+    expect(h.run({ type: "ROLL_SHOP" }).ok).toBe(false);
+  });
+});

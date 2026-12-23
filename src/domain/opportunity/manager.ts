@@ -1,4 +1,5 @@
 import { firstEmptyBench } from "../game/inventory";
+import { canAfford } from "../game/economy";
 import { purchaseWouldMerge } from "../game/upgrades";
 import type {
   BlockReason,
@@ -32,7 +33,7 @@ export function activeOpportunities(s: GameState): Opportunity[] {
 /** Why the player can't buy this champion right now (gold/space only). */
 export function blockReasonFor(ctx: EngineContext, s: GameState, championId: string): BlockReason | null {
   const cost = ctx.champions.get(championId)?.cost ?? 0;
-  if (s.gold < cost) return "INSUFFICIENT_GOLD";
+  if (!canAfford(ctx, s, cost)) return "INSUFFICIENT_GOLD";
   if (firstEmptyBench(s) < 0 && !purchaseWouldMerge(ctx, s, championId)) return "BENCH_FULL";
   return null;
 }
