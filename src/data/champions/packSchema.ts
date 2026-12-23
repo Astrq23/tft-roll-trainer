@@ -1,6 +1,9 @@
 import { z } from "zod";
 import type { ChampionPack } from "../../domain/game/types";
 
+// The site's Content-Security-Policy forbids eval: don't let Zod probe for it.
+z.config({ jitless: true });
+
 // Validation for user-supplied champion packs (NFR-10: validate imported data).
 // Supports pack v1 (champions + traitColors) and v2 (adds trait definitions and
 // per-season ruleset overrides). See docs/pack-format.md.
@@ -10,6 +13,12 @@ const url = z
   .string()
   .max(2048)
   .refine((u) => /^(https?:\/\/|data:image\/|\/|\.\/)/.test(u), "URL must be http(s), data:image or a relative path");
+
+/** A plain CSS colour (hex, rgb()/hsl() or a named colour), nothing else. */
+const color = z
+  .string()
+  .max(32)
+  .regex(/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%/]+\)|[a-z]{3,20})$/i, "color must be a hex, rgb()/hsl() or named CSS colour");
 
 const championSchema = z.object({
   id: z.string().min(1).max(64).regex(/^[a-z0-9-_]+$/i, "id may only contain letters, digits, - and _"),
@@ -24,7 +33,7 @@ const championSchema = z.object({
 
 const traitSchema = z.object({
   name: z.string().min(1).max(40),
-  color: z.string().max(32).optional(),
+  color: color.optional(),
   iconUrl: url.optional(),
   breakpoints: z.array(z.number().int().min(1).max(20)).max(8).optional(),
 });
@@ -58,7 +67,7 @@ export const packSchema = z
     name: z.string().min(1).max(120),
     version: z.string().max(32).default("1.0.0"),
     champions: z.array(championSchema).min(5).max(200),
-    traitColors: z.record(z.string(), z.string().max(32)).optional(),
+    traitColors: z.record(z.string(), color).optional(),
     traits: z.array(traitSchema).max(80).optional(),
     rulesetOverrides: rulesetOverridesSchema.optional(),
   })

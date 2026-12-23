@@ -299,7 +299,12 @@ export function GameScreen() {
           <button className="icon-btn" title="Event log" onClick={(e) => (e.stopPropagation(), setShowLog((v) => !v))}>
             <IconList size={14} />
           </button>
-          <button className="icon-btn" title="End and view results" onClick={(e) => (e.stopPropagation(), run({ type: "END" }))}>
+          <button
+            className="icon-btn"
+            title={scouting ? "Available once the clock starts" : "End and view results"}
+            disabled={scouting}
+            onClick={(e) => (e.stopPropagation(), run({ type: "END" }))}
+          >
             <IconFlag size={14} />
           </button>
           <button className="icon-btn" title="Quit" onClick={(e) => (e.stopPropagation(), setConfirmExit(true))}>
@@ -631,7 +636,11 @@ export function GameScreen() {
             <h2>Quit session?</h2>
             <p>The session will be discarded and no results saved.</p>
             <div className="row-gap">
-              <button className="btn danger" onClick={() => run({ type: "ABORT" })}>
+              <button
+                className="btn danger"
+                // Before the clock starts nothing is recorded yet: just leave (the engine only aborts running sessions).
+                onClick={() => (useSession.getState().state?.status === "READY" ? useSession.getState().leaveToHome() : run({ type: "ABORT" }))}
+              >
                 Quit
               </button>
               <button className="btn ghost" onClick={() => setConfirmExit(false)}>
