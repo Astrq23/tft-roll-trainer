@@ -714,3 +714,4 @@ details.sec[open] > summary::before { content: "▾ "; }
 .about-body details { border-top: 1px solid #1c232b; padding: 9px 0; }
 .about-body summary { cursor: pointer; font-weight: 600; }
 .about-body details p { margin: 6px 0 2px; color: #c3cbd3; }
+.icon-btn:disabled { opacity: .4; cursor: default; }
