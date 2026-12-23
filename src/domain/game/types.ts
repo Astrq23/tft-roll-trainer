@@ -83,6 +83,8 @@ export interface ScenarioConfig {
   difficulty: Difficulty;
   maxRolls?: number;
   goldBudget?: number;
+  /** Gold never runs out: purchases are still counted in the stats but don't reduce gold. */
+  unlimitedGold?: boolean;
   buyXpEnabled: boolean;
   pauseEnabled: boolean;
   endOnObjective: boolean;

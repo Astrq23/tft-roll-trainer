@@ -1,5 +1,6 @@
 // Derived UI state (Section 18.11). Components render these; they never compute rules.
 import { requiredCopies } from "./engine";
+import { canAfford } from "./economy";
 import { boardCapacity, boardCount, firstEmptyBench, ownedCopies, sellValue, unitsOfChampion } from "./inventory";
 import type { EngineContext, GameState, StarLevel } from "./types";
 import { mergeAll } from "./upgrades";
@@ -60,7 +61,7 @@ export function getUpgradePreview(ctx: EngineContext, s: GameState, championId: 
   let blockedReason: ShopBlockedReason | undefined;
   if (s.status !== "RUNNING") blockedReason = "SESSION_NOT_RUNNING";
   else if (slotPurchased) blockedReason = "SHOP_SLOT_ALREADY_PURCHASED";
-  else if (s.gold < cost) blockedReason = "INSUFFICIENT_GOLD";
+  else if (!canAfford(ctx, s, cost)) blockedReason = "INSUFFICIENT_GOLD";
   else if (free < 0 && !willUpgrade) blockedReason = "BENCH_FULL";
 
   let progressLabel: string | undefined;
@@ -119,7 +120,7 @@ export function getShopCards(ctx: EngineContext, s: GameState): ShopCardViewMode
       isPurchased: slot.purchased,
       canPurchase: preview.canPurchase,
       blockedReason: preview.blockedReason,
-      goldShort: Math.max(0, def.cost - s.gold),
+      goldShort: ctx.scenario.unlimitedGold ? 0 : Math.max(0, def.cost - s.gold),
       upgradePreview: preview,
     };
   });
@@ -184,16 +185,17 @@ export function getEconomy(ctx: EngineContext, s: GameState) {
   const xpToNext = s.level >= ruleset.maxLevel ? 0 : ruleset.xpToNext[s.level] ?? 0;
   let rollBlocked: string | undefined;
   if (s.status !== "RUNNING") rollBlocked = "SESSION_NOT_RUNNING";
-  else if (s.gold < ruleset.rollCost) rollBlocked = "INSUFFICIENT_GOLD";
+  else if (!canAfford(ctx, s, ruleset.rollCost)) rollBlocked = "INSUFFICIENT_GOLD";
   else if (scenario.maxRolls != null && s.rollCount >= scenario.maxRolls) rollBlocked = "MAX_ROLLS_REACHED";
   else if (scenario.goldBudget != null && s.goldSpentRolls + ruleset.rollCost > scenario.goldBudget) rollBlocked = "GOLD_BUDGET_EXCEEDED";
   let xpBlocked: string | undefined;
   if (!scenario.buyXpEnabled) xpBlocked = "BUY_XP_DISABLED";
   else if (s.status !== "RUNNING") xpBlocked = "SESSION_NOT_RUNNING";
   else if (s.level >= ruleset.maxLevel) xpBlocked = "MAX_LEVEL";
-  else if (s.gold < ruleset.xpCost) xpBlocked = "INSUFFICIENT_GOLD";
+  else if (!canAfford(ctx, s, ruleset.xpCost)) xpBlocked = "INSUFFICIENT_GOLD";
   return {
     gold: s.gold,
+    unlimitedGold: scenario.unlimitedGold === true,
     goldCap: scenario.goldCap,
     atCap: scenario.goldCap != null && s.gold >= scenario.goldCap,
     level: s.level,

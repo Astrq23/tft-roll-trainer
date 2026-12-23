@@ -541,9 +541,9 @@ export function GameScreen() {
                 </div>
               )}
             </div>
-            <div className={`gold-tab ${eco.atCap ? "cap" : ""}`} aria-live="polite" aria-label={`${eco.gold} gold`}>
+            <div className={`gold-tab ${eco.atCap ? "cap" : ""}`} aria-live="polite" aria-label={eco.unlimitedGold ? "Unlimited gold" : `${eco.gold} gold`}>
               <span className="coin" />
-              {eco.gold}
+              {eco.unlimitedGold ? "∞" : eco.gold}
             </div>
             <div className="streak" title="Hit streak: target appearances bought in a row (resets on a miss)">
               <span className="streak-ico">
