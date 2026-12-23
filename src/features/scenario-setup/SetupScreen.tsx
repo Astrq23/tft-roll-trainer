@@ -444,7 +444,7 @@ export function SetupScreen() {
             <b>{Number.isNaN(cfg.durationMs) ? "—" : cfg.durationMs / 1000}s</b> duration
           </span>
           <span>
-            <b>{Number.isNaN(cfg.startingGold) ? "—" : cfg.startingGold}</b> gold
+            <b>{cfg.unlimitedGold ? "∞" : Number.isNaN(cfg.startingGold) ? "—" : cfg.startingGold}</b> gold
           </span>
           <span>
             <b>Lv{Number.isNaN(cfg.startingLevel) ? "—" : cfg.startingLevel}</b>
@@ -508,7 +508,7 @@ function SoundSection() {
           Play
         </button>
       </div>
-      <p className="f-hint">Press M to mute/unmute in game. To use your own sounds, put files in public/sounds/ named {"<slot>"}.mp3, e.g. roll.mp3.</p>
+      <p className="f-hint">Press <b>M</b> in game to mute or unmute. Pick a sound above and press Play to preview it.</p>
     </section>
   );
 }

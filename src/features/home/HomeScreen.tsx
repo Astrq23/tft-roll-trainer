@@ -212,9 +212,6 @@ export function HomeScreen() {
             {x.label}
           </a>
         ))}
-        <a className="la-gh" href="https://github.com/Astrq23/tft-roll-trainer" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
       </nav>
       <main className="la-main">
         <section id="play" className="la-stage" style={art}>

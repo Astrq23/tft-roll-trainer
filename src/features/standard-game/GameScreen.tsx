@@ -608,9 +608,15 @@ export function GameScreen() {
               </button>
             </div>
             <div className="shop-cards">
-              {cards.map((c, i) => (
-                <ShopCard key={`${state.rollId}-${i}`} card={c} traitColors={pack.traitColors} traitIcons={pack.traitIcons} onBuy={(slot) => run({ type: "BUY_CHAMPION", slotIndex: slot })} />
-              ))}
+              {state.status === "READY" && cards.every((c) => !c.championId) ? (
+                <p className="shop-wait">
+                  The shop opens when the clock starts · press <b>Enter</b>
+                </p>
+              ) : (
+                cards.map((c, i) => (
+                  <ShopCard key={`${state.rollId}-${i}`} card={c} traitColors={pack.traitColors} traitIcons={pack.traitIcons} onBuy={(slot) => run({ type: "BUY_CHAMPION", slotIndex: slot })} />
+                ))
+              )}
             </div>
           </div>
         </div>
